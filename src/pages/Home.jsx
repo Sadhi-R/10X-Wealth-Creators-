@@ -9,16 +9,16 @@ import SectionHeader from "../components/ui/SectionHeader";
 import { courses, featuredThemes } from "../data/courses";
 import { usePageMeta } from "../hooks/usePageMeta";
 import {
-  aboutStory,
   brand,
+  brandSection,
   communityContent,
   contact,
   featuredPrograms,
-  founderStory,
-  impactStats,
+  heroHighlights,
   mentors as mentorData,
   pageMeta,
   problemsWeSolve,
+  whyExists,
   transformationSteps,
   visionMission,
   whyUs,
@@ -33,284 +33,780 @@ const mentorImages = {
 
 const featuredTestimonials = testimonials.slice(0, 3);
 
+function HeroIcon({ name, className = "h-6 w-6" }) {
+  const common = {
+    className,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": true,
+  };
+
+  if (name === "rocket") {
+    return (
+      <svg {...common}>
+        <path d="M12 2.8c.5 2.4 1.4 4.4 2.6 6.2 1.2 1.8 1.8 3.5 1.8 5.2v1.3H7.6v-1.3c0-1.7.6-3.4 1.8-5.2C10.6 7.2 11.5 5.2 12 2.8Z" />
+        <path d="M7.6 12.6 4.8 16l3.1-.6" />
+        <path d="M16.4 12.6 19.2 16l-3.1-.6" />
+        <path d="M10.3 15.5c.4 1.4 1 2.4 1.7 3 .7-.6 1.3-1.6 1.7-3" />
+        <circle cx="12" cy="9.2" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (name === "play") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <path fill="currentColor" d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
+      </svg>
+    );
+  }
+
+  if (name === "arrow") {
+    return (
+      <svg {...common} strokeWidth="2.2">
+        <path d="M5 12h14" />
+        <path d="m13 6 6 6-6 6" />
+      </svg>
+    );
+  }
+
+  if (name === "people") {
+    return (
+      <svg {...common}>
+        <circle cx="9" cy="8.2" r="2.5" />
+        <circle cx="16.2" cy="9" r="2" />
+        <path d="M3.6 18.6c.6-2.8 2.7-4.3 5.4-4.3s4.8 1.5 5.4 4.3" />
+        <path d="M14.8 14.6c1.6.2 3 1.2 3.6 3.5" />
+      </svg>
+    );
+  }
+
+  if (name === "mindset") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="7.2" />
+        <circle cx="12" cy="12" r="3.4" />
+        <circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (name === "skills") {
+    return (
+      <svg {...common}>
+        <path d="M4 19V9" />
+        <path d="M10 19V5" />
+        <path d="M16 19v-6" />
+        <path d="M4 19h16" />
+        <path d="m14 8 2.2-2.2L20 8" />
+      </svg>
+    );
+  }
+
+  if (name === "brain") {
+    return (
+      <svg {...common}>
+        <path d="M9.2 8.2A2.2 2.2 0 0 1 11.2 6c.6-1.4 2.5-1.6 3.4-.4a2.2 2.2 0 0 1 3.3 1.8 2.3 2.3 0 0 1 .2 4.2A2.4 2.4 0 0 1 16.4 16c-.7.8-1.7 1.2-2.8 1.2" />
+        <path d="M9.2 8.2A2.2 2.2 0 0 0 7 10.2a2.3 2.3 0 0 0 .4 4.1A2.5 2.5 0 0 0 9.4 18.4c.8.6 1.6.8 2.6.8" />
+        <path d="M12 7.2v11" />
+        <path d="M9.6 11.2c.7.4 1.4.6 2.4.6" />
+        <path d="M9.4 13.8h2.3" />
+        <path d="M14.5 11c-.6.4-1.3.6-2.2.6" />
+      </svg>
+    );
+  }
+
+  if (name === "grad") {
+    return (
+      <svg {...common}>
+        <path d="M3.5 10 12 6.4 20.5 10 12 13.6 3.5 10Z" />
+        <path d="M7.5 12v2.6c0 .7 2 2 4.5 2s4.5-1.3 4.5-2V12" />
+        <path d="M5.5 16.6h13" />
+        <path d="M5.5 18.6h13" />
+      </svg>
+    );
+  }
+
+  if (name === "launch") {
+    return (
+      <svg {...common}>
+        <path d="M14.2 3.4c1.4 2 2.2 4 2.2 6.2V12h-4.4V9.6c0-2.2.8-4.2 2.2-6.2Z" />
+        <path d="M11.8 10.2 9.2 12.6l2-2.8" />
+        <path d="M16.6 10.2 19.2 12.6 17.2 9.8" />
+        <path d="M12.6 12.4v2.4M14.8 12.8v2.2M10.8 13v1.6" />
+        <circle cx="14.2" cy="7.6" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (name === "calendar") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="5" width="16" height="14" rx="2" />
+        <path d="M8 3.5v3M16 3.5v3M4 10h16" />
+      </svg>
+    );
+  }
+
+  if (name === "sun") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="3.4" />
+        <path d="M12 4.2v1.8M12 18v1.8M4.2 12h1.8M18 12h1.8M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3" />
+      </svg>
+    );
+  }
+
+  if (name === "crown") {
+    return (
+      <svg {...common}>
+        <path d="M4 16.5 5.2 8.2 9 12.2 12 6.2 15 12.2 18.8 8.2 20 16.5H4Z" />
+      </svg>
+    );
+  }
+
+  if (name === "eye") {
+    return (
+      <svg {...common}>
+        <path d="M3 12s3.4-5.4 9-5.4S21 12 21 12s-3.4 5.4-9 5.4S3 12 3 12Z" />
+        <circle cx="12" cy="12" r="2.3" />
+        <path d="M12 3.6v1.5M12 18.9v1.5M5.2 6.2l1.1 1.1M17.7 16.7l1.1 1.1M5.2 17.8l1.1-1.1M17.7 7.3l1.1-1.1" />
+      </svg>
+    );
+  }
+
+  if (name === "coins") {
+    return (
+      <svg {...common}>
+        <ellipse cx="12" cy="7.2" rx="6.2" ry="2.3" />
+        <path d="M5.8 7.2v3.4c0 1.3 2.8 2.3 6.2 2.3s6.2-1 6.2-2.3V7.2" />
+        <path d="M5.8 10.6v3.3c0 1.3 2.8 2.3 6.2 2.3s6.2-1 6.2-2.3v-3.3" />
+      </svg>
+    );
+  }
+
+  if (name === "compass") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="M12 6.2v1.4M12 16.4v1.4M6.2 12h1.4M16.4 12h1.4" />
+        <path d="m14.6 9.4-1.2 3.4-3.4 1.2 1.2-3.4 3.4-1.2Z" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (name === "summit") {
+    return (
+      <svg {...common}>
+        <path d="M3.2 18.6 8.8 9.2l3 4.6 2-2.8 6.2 7.6" />
+        <path d="M3.2 18.6h17" />
+        <path d="M14.4 5.4v6.4" />
+        <path d="M14.4 5.4h3.6l-1.4 1.5 1.4 1.2" />
+      </svg>
+    );
+  }
+
+  if (name === "layers") {
+    return (
+      <svg {...common}>
+        <path d="m12 4.4 8 4-8 4-8-4 8-4Z" />
+        <path d="m4 12.2 8 4 8-4" />
+        <path d="m4 15.6 8 4 8-4" />
+      </svg>
+    );
+  }
+
+  if (name === "laptop") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="5" width="16" height="10.5" rx="1.6" />
+        <path d="M2.5 18.5h19" />
+        <path d="M9 15.5v1.2h6v-1.2" />
+      </svg>
+    );
+  }
+
+  if (name === "mentorship") {
+    return (
+      <svg {...common}>
+        <circle cx="8" cy="8.5" r="2.2" />
+        <circle cx="15.5" cy="8" r="2.2" />
+        <circle cx="12" cy="10.2" r="2.3" />
+        <path d="M3.8 18.5c.4-2.3 2.2-3.6 4.4-3.6 1.1 0 2 .3 2.7.9" />
+        <path d="M13.2 15.8c.7-.5 1.6-.8 2.6-.8 2.2 0 4 1.3 4.4 3.5" />
+        <path d="M8.8 18.5c.4-2 1.8-3.2 3.2-3.2s2.8 1.2 3.2 3.2" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg {...common}>
+      <path d="M12 3.2 19 9.2l-7 11.2L5 9.2 12 3.2Z" />
+      <path d="M5 9.2h14" />
+      <path d="M12 20.4 8.8 9.2 12 3.2l3.2 6" />
+    </svg>
+  );
+}
+
+const programStyles = {
+  "magical-mornings": { tone: "gold", icon: "sun" },
+  dhruva: { tone: "purple", icon: "launch" },
+};
+
+const journeyStyles = {
+  "01": { icon: "mindset", tone: "gold" },
+  "02": { icon: "brain", tone: "blue" },
+  "03": { icon: "grad", tone: "green" },
+  "04": { icon: "launch", tone: "purple" },
+};
+
+const pillarIcons = {
+  "01": "mindset",
+  "02": "skills",
+  "03": "coins",
+  "04": "layers",
+  "05": "launch",
+};
+
 export default function Home() {
   usePageMeta(pageMeta.home);
 
   return (
     <>
-      {/* Brand-first full-bleed hero */}
-      <section className="relative min-h-[min(100svh,920px)] overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={siteImages.heroBackground}
-            alt="Mentorship circle at 10X Wealth Creators"
-            className="h-full w-full scale-105 object-cover object-[center_30%]"
-          />
-          <div className="hero-glossy-overlay absolute inset-0" />
-          <div className="hero-glossy-overlay--soft absolute inset-0" />
-          <div className="hero-orb left-[-5rem] top-24 h-52 w-52 bg-primary/25" />
-          <div className="hero-orb anim-float-delayed bottom-10 right-[-3rem] h-60 w-60 bg-[#e6c35a]/20" />
-        </div>
+      <section className="home-hero relative -mt-[4.85rem] overflow-hidden sm:-mt-24">
+        <div className="home-hero__curve home-hero__curve--left" aria-hidden="true" />
+        <div className="home-hero__curve home-hero__curve--right" aria-hidden="true" />
 
-        <div className="section-container relative flex min-h-[min(100svh,920px)] items-end pb-16 pt-28 sm:items-center sm:pb-24 sm:pt-32">
-          <Reveal instant className="min-w-0 max-w-3xl text-white">
-            <p className="badge badge-on-dark mb-5">{brand.tagline}</p>
-            <p className="brand-mark font-display text-[clamp(2.4rem,9vw,5.25rem)] font-extrabold leading-[0.95] tracking-tight">
-              <span className="brand-mark__accent">10X</span> Wealth Creators
+        <div className="section-container relative z-10 grid items-center gap-8 pb-28 pt-[6.75rem] sm:gap-10 sm:pb-32 sm:pt-32 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-end lg:gap-6 lg:pb-36 lg:pt-36">
+          <Reveal instant className="min-w-0 text-white">
+            <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:px-4 sm:text-xs sm:tracking-[0.16em]">
+              <HeroIcon name="rocket" className="h-4 w-4 shrink-0 text-[#f6c400]" />
+              <span>{brand.heroEyebrow}</span>
             </p>
-            <h1 className="mt-6 max-w-2xl text-[clamp(1.2rem,3.4vw,1.85rem)] font-semibold leading-snug text-white/95">
-              {brand.heroHeadline}
+            <h1 className="max-w-xl font-extrabold tracking-tight text-white">
+              <span className="block text-[clamp(1.75rem,4.3vw,3.65rem)] leading-[1.08]">
+                {brand.heroHeadlineLead}
+              </span>
+              <span className="mt-1 block text-[clamp(1.75rem,4.3vw,3.65rem)] leading-[1.08]">
+                {brand.heroHeadlineMid}
+              </span>
+              <span className="relative mt-2 inline-block text-[clamp(2.75rem,6.5vw,5.35rem)] leading-none text-[#f6c400] [text-shadow:0_10px_28px_rgba(246,196,0,0.28)]">
+                {brand.heroHeadlineAccent}
+                <span className="mt-2 block h-2 w-[74%] rounded-full bg-[#f6c400] shadow-[0_8px_18px_rgba(246,196,0,0.4)]" />
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-              {brand.heroSubheadline}
-            </p>
-            <div className="cta-group mt-9">
-              <Button to="/wealth-framework" size="lg">
-                Explore the Framework
+            <div className="mt-6 flex max-w-xl gap-3.5">
+              <span className="mt-0.5 w-1 shrink-0 self-stretch rounded-full bg-[#f6c400]" aria-hidden="true" />
+              <p className="text-[0.98rem] leading-relaxed text-white/80 sm:text-base">
+                {brand.heroSubheadline}
+              </p>
+            </div>
+            <div className="cta-group mt-8">
+              <Button to="/courses" variant="gold" size="lg">
+                <HeroIcon name="play" className="h-4 w-4" />
+                Explore Programs
+                <HeroIcon name="arrow" className="h-4 w-4" />
               </Button>
-              <Button
-                href={contact.whatsappGroup}
-                variant="secondary"
-                size="lg"
-                className="border-white/30 bg-white/10 text-white backdrop-blur-md hover:border-white/50 hover:bg-white/18"
-              >
+              <Button href={contact.whatsappGroup} variant="heroOutline" size="lg">
+                <HeroIcon name="people" className="h-4 w-4" />
                 Join the Community
               </Button>
             </div>
           </Reveal>
+
+          <Reveal instant className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <img
+              src={siteImages.heroGrowth}
+              alt="Rising chart, gold coins, and books for business growth, money, skills, and mindset"
+              width={1774}
+              height={887}
+              fetchPriority="high"
+              decoding="async"
+              className="relative z-10 h-auto w-full origin-bottom object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)] lg:scale-[1.06]"
+            />
+          </Reveal>
         </div>
       </section>
 
-      <section className="relative z-10 -mt-8 sm:-mt-12">
-        <Reveal className="section-container glass-strong glossy-panel grid gap-6 rounded-[1.75rem] p-6 sm:grid-cols-3 sm:gap-8 sm:p-9">
-          {impactStats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`text-center ${i > 0 ? "sm:border-l sm:border-border/50 sm:pl-8" : ""}`}
-            >
-              <p className="text-3xl font-bold gradient-text sm:text-4xl">{stat.value}</p>
-              <p className="mt-2 text-sm text-text-muted">{stat.label}</p>
-            </div>
-          ))}
+      <section className="relative z-20 -mt-16 sm:-mt-20">
+        <Reveal instant className="section-container">
+          <div className="home-highlights grid gap-6 rounded-[1.85rem] px-5 py-6 sm:grid-cols-2 sm:gap-x-8 sm:px-8 sm:py-7 lg:grid-cols-4 lg:gap-6">
+            {heroHighlights.map((item) => (
+              <div key={item.id} className="flex items-start gap-3.5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff4d2] text-[#e0a30c]">
+                  <HeroIcon name={item.id} />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="text-[0.98rem] font-bold leading-tight text-[#121826]">{item.title}</h2>
+                  <p className="mt-1 text-[0.82rem] leading-snug text-[#667085]">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </Reveal>
       </section>
 
-      <section className="section-container section-padding">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <Reveal>
-            <SectionHeader
-              eyebrow="The Brand"
-              title={founderStory.headline}
-              description={founderStory.intro}
-            />
-            <p className="mt-5 text-base leading-relaxed text-text-muted">{founderStory.extended}</p>
-            <blockquote className="mt-6 border-l-4 border-primary/40 pl-5 text-base italic leading-relaxed text-text-muted">
-              &ldquo;{founderStory.quote}&rdquo;
-            </blockquote>
-            <Button to="/about" variant="secondary" className="mt-8">
-              About 10X Wealth Creators
-            </Button>
-          </Reveal>
-          <Reveal delay={100} className="space-y-5">
-            <div className="group img-frame media-scrub">
-              <img
-                src={siteImages.sectionMentorship}
-                alt="Guided mentorship at 10X Wealth Creators"
-                className="img-zoom aspect-[4/3] w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div className="card card-rich p-7">
-              <h3 className="text-lg font-bold text-text">What we stand for</h3>
-              <ul className="mt-5 space-y-3">
-                {aboutStory.values.slice(0, 4).map((item) => (
-                  <li key={item} className="flex gap-3 text-sm text-text-muted sm:text-base">
-                    <span className="check-badge mt-0.5 shrink-0">
-                      <CheckIcon className="h-3.5 w-3.5" />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section-alt">
+      <section className="brand-screen relative">
         <div className="section-container section-padding">
-          <Reveal>
-            <SectionHeader
-              eyebrow="Why 10XWC Exists"
-              title="Sound familiar?"
-              description="Most people are not short on ambition — they need clarity, structure, and the right mentors."
-              align="center"
-              className="mb-12"
-            />
-          </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {problemsWeSolve.map((problem, i) => (
-              <Reveal key={problem.title} delay={i * 60} className="card card-hover card-rich p-6 sm:p-7">
-                <h3 className="text-lg font-bold text-text">{problem.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-text-muted">{problem.description}</p>
-              </Reveal>
-            ))}
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
+            <Reveal>
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#c8960a]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f6c400]" aria-hidden="true" />
+                {brandSection.eyebrow}
+              </p>
+              <h2 className="relative mt-5 max-w-xl font-extrabold tracking-tight text-[#121826]">
+                <span className="block text-[clamp(2.05rem,4.2vw,3.2rem)] leading-[1.05]">
+                  {brandSection.titleLead}
+                </span>
+                <span className="mt-1 block text-[clamp(2.05rem,4.2vw,3.2rem)] leading-[1.05]">
+                  <span className="relative inline-block text-[#f0b400]">
+                    {brandSection.titleAccent}
+                    <span className="absolute -bottom-1 left-0 h-[7px] w-[118%] rounded-full bg-[#f6c400]" />
+                  </span>{" "}
+                  {brandSection.titleRest}
+                </span>
+                <span className="pointer-events-none absolute right-2 top-1 text-[#f6c400] sm:right-6" aria-hidden="true">
+                  <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                    <path d="M16 3.5 14.2 8" />
+                    <path d="M20 6.5 14.5 9" />
+                  </svg>
+                </span>
+              </h2>
+              <p className="mt-7 text-base leading-relaxed text-[#5c6573]">{brandSection.intro}</p>
+              <p className="mt-4 text-base leading-relaxed text-[#5c6573]">{brandSection.extended}</p>
+              <blockquote className="mt-6 rounded-2xl bg-[#fff6df] px-5 py-4 text-[0.98rem] italic leading-relaxed text-[#3d4656]">
+                <span className="mr-1 font-serif text-3xl not-italic leading-none text-[#e2a30c]">&ldquo;</span>
+                {brandSection.quote}
+              </blockquote>
+              <Button to="/about" variant="gold" size="lg" className="mt-7">
+                About 10X Wealth Creators
+                <HeroIcon name="arrow" className="h-4 w-4" />
+              </Button>
+            </Reveal>
+
+            <Reveal delay={80} className="relative">
+              <div className="brand-scene">
+                <div className="brand-scene__glow" aria-hidden="true" />
+                <img
+                  src={siteImages.brandGrowth}
+                  alt="A house, growing plants, gold coins, and an hourglass on a rising path"
+                  width={1774}
+                  height={887}
+                  loading="lazy"
+                  className="absolute inset-0 z-10 h-full w-full object-contain object-center p-3 pb-10"
+                />
+              </div>
+              <div className="brand-values relative z-20 -mt-12 rounded-[1.5rem] px-5 py-5 sm:-mt-14 sm:px-6 sm:py-6">
+                <h3 className="text-lg font-bold text-[#121826]">What we stand for</h3>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-5">
+                  {brandSection.values.map((item) => (
+                    <div key={item.id} className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff4d2] text-[#e0a30c]">
+                        <HeroIcon name={item.icon} className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold leading-snug text-[#121826]">{item.title}</p>
+                        <p className="mt-1 text-xs leading-snug text-[#667085]">{item.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-container section-padding">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Vision & Mission"
-            title="A brand built for purposeful growth"
-            description="We combine inner clarity with practical execution — so wealth and wellbeing grow together."
-            align="center"
-            className="mb-10"
-          />
-        </Reveal>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Reveal className="card card-rich p-8">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Vision</p>
-            <p className="mt-4 text-base leading-relaxed text-text-muted sm:text-lg">{visionMission.vision}</p>
+      <section className="why-screen relative">
+        <div className="section-container section-padding">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#c8960a]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#f6c400] text-[#10192e]">
+                <HeroIcon name="mindset" className="h-3.5 w-3.5" />
+              </span>
+              {whyExists.eyebrow}
+            </p>
+            <h2 className="relative mt-5 font-extrabold tracking-tight text-[#121826]">
+              <span className="text-[clamp(2.2rem,4.6vw,3.4rem)] leading-[1.05]">
+                {whyExists.titleLead}{" "}
+                <span className="relative inline-block">
+                  {whyExists.titleAccent}
+                  <span className="absolute -bottom-1 left-0 h-[7px] w-[92%] rounded-full bg-[#f6c400]" />
+                </span>
+              </span>
+              <span className="pointer-events-none absolute -right-2 -top-3 text-[#f6c400] sm:right-4" aria-hidden="true">
+                <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <path d="M14 3.5v5" />
+                  <path d="M18.5 6.5 13.5 9" />
+                  <path d="M20 3.2 18.2 5.4" />
+                </svg>
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
+              {whyExists.description}
+            </p>
           </Reveal>
-          <Reveal delay={80} className="card card-rich p-8">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Mission</p>
-            <p className="mt-4 text-base leading-relaxed text-text-muted sm:text-lg">{visionMission.mission}</p>
-          </Reveal>
+
+          <div className="mt-12 grid items-center gap-8 lg:mt-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
+            <Reveal>
+              <img
+                src={siteImages.whyExists}
+                alt="Steps labeled Clarity, Skills, Mentorship, and Growth leading up to a target"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                className="mx-auto h-auto w-full max-w-xl object-contain drop-shadow-[0_16px_28px_rgba(16,25,46,0.1)] lg:max-w-none"
+              />
+            </Reveal>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {problemsWeSolve.map((problem, i) => (
+                <Reveal key={problem.id} delay={i * 50} className={`problem-card problem-card--${problem.tone} relative overflow-hidden rounded-2xl px-4 py-4 sm:px-5 sm:py-5`}>
+                  <span className="problem-card__bar absolute inset-x-0 top-0 h-1" aria-hidden="true" />
+                  <div className="flex items-start gap-3">
+                    <span className="problem-card__icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                      <HeroIcon name={problem.icon} className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-[0.98rem] font-bold leading-snug text-[#121826]">{problem.title}</h3>
+                      <p className="mt-1.5 text-[0.82rem] leading-relaxed text-[#667085]">{problem.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section-alt">
-        <div className="section-container section-padding">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <section className="vision-screen relative overflow-hidden">
+        <svg className="pointer-events-none absolute -left-16 top-0 h-56 w-[32rem] text-[#e4c56a]/55" viewBox="0 0 500 220" fill="none" aria-hidden="true">
+          <path d="M-20 50c90 50 160-30 250 8s150 48 250-8" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M-20 92c100 36 170-36 260 6s150 40 250-14" stroke="currentColor" strokeWidth="1.1" />
+          <path d="M-10 132c80 28 150-24 230 8s140 28 220-10" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <svg className="pointer-events-none absolute -right-10 bottom-0 h-48 w-[28rem] text-[#e4c56a]/50" viewBox="0 0 460 180" fill="none" aria-hidden="true">
+          <path d="M0 140c90-40 160 20 250-6s140-30 220 16" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M20 108c80-28 150 24 230-4s130-22 200 14" stroke="currentColor" strokeWidth="1.1" />
+        </svg>
+        <svg className="pointer-events-none absolute -left-8 bottom-6 h-36 w-72 text-[#e4c56a]/40" viewBox="0 0 300 140" fill="none" aria-hidden="true">
+          <path d="M-10 90c70-30 120 16 190-2s90-16 130 12" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+
+        <div className="section-container section-padding relative">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="inline-flex items-center gap-3 rounded-full bg-[#fff4d4] px-4 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#c99612]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#e2b340]" aria-hidden="true" />
+              Vision &amp; Mission
+              <span className="h-1.5 w-1.5 rounded-full bg-[#e2b340]" aria-hidden="true" />
+            </p>
+            <h2 className="mt-5 font-extrabold tracking-tight text-[#121826]">
+              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.08]">A brand built for</span>
+              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.08]">purposeful growth</span>
+            </h2>
+            <div className="mx-auto mt-5 flex w-44 items-center gap-3 text-[#d4a017]" aria-hidden="true">
+              <span className="h-px flex-1 bg-[#d4a017]" />
+              <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 1.2 9.5 6.5 14.8 8 9.5 9.5 8 14.8 6.5 9.5 1.2 8 6.5 6.5 8 1.2Z" />
+              </svg>
+              <span className="h-px flex-1 bg-[#d4a017]" />
+            </div>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
+              We combine inner clarity with practical execution — so wealth and wellbeing grow together.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-2 lg:gap-7">
+            <Reveal className="vision-card relative overflow-hidden rounded-[1.4rem] px-6 py-6 sm:px-7 sm:py-7">
+              <span className="absolute inset-x-8 top-0 h-[3px] rounded-b-full bg-[#e2b340]" aria-hidden="true" />
+              <div className="flex items-start gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff6df] text-[#c99612] ring-1 ring-[#f0e2b4]">
+                  <HeroIcon name="eye" className="h-6 w-6" />
+                </span>
+                <span className="mt-1 hidden h-14 w-px shrink-0 bg-[#f0e2b8] sm:block" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#c99612]">Vision</p>
+                  <p className="mt-2 text-[0.98rem] leading-relaxed text-[#4d5666]">{visionMission.vision}</p>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={80} className="vision-card relative overflow-hidden rounded-[1.4rem] px-6 py-6 sm:px-7 sm:py-7">
+              <span className="absolute inset-x-8 top-0 h-[3px] rounded-b-full bg-[#e2b340]" aria-hidden="true" />
+              <div className="flex items-start gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff6df] text-[#c99612] ring-1 ring-[#f0e2b4]">
+                  <HeroIcon name="launch" className="h-6 w-6" />
+                </span>
+                <span className="mt-1 hidden h-14 w-px shrink-0 bg-[#f0e2b8] sm:block" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#c99612]">Mission</p>
+                  <p className="mt-2 text-[0.98rem] leading-relaxed text-[#4d5666]">{visionMission.mission}</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="framework-screen relative overflow-hidden">
+        <svg className="pointer-events-none absolute -right-8 top-0 h-40 w-80 text-[#e4c56a]/45" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+          <path d="M20 30c70 28 120-16 190 6s80 20 120-8" stroke="currentColor" strokeWidth="1.3" />
+          <path d="M40 62c60 20 110-18 170 4s70 16 110-6" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <svg className="pointer-events-none absolute -left-10 bottom-0 h-36 w-72 text-[#e4c56a]/40" viewBox="0 0 300 130" fill="none" aria-hidden="true">
+          <path d="M-10 90c70-28 120 16 190-2s80-12 120 10" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+
+        <div className="section-container section-padding relative">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
             <Reveal>
-              <SectionHeader
-                eyebrow="10X Wealth Framework"
-                title="Five pillars from purpose to action"
-                description="A clear path: purpose, mindset, financial freedom, multiple income streams, and entrepreneurship."
-              />
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {whyUs.slice(0, 4).map((pillar, i) => (
-                  <div key={pillar.title} className="card card-hover p-5" style={{ transitionDelay: `${i * 40}ms` }}>
-                    <p className="text-xs font-bold uppercase tracking-wider text-primary">{pillar.step}</p>
-                    <h3 className="mt-2 text-base font-bold text-text">{pillar.title}</h3>
+              <p className="inline-flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#c99612]">
+                <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
+                <span className="rounded-full bg-[#fff3cc] px-3.5 py-1.5">10X Wealth Framework</span>
+                <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
+              </p>
+              <h2 className="mt-5 max-w-xl font-extrabold tracking-tight text-[#121826]">
+                <span className="block text-[clamp(2.05rem,4vw,3.15rem)] leading-[1.08]">Five pillars from</span>
+                <span className="block text-[clamp(2.05rem,4vw,3.15rem)] leading-[1.08]">purpose to action</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5c6573]">
+                A clear path: purpose, mindset, financial freedom, multiple income streams, and entrepreneurship.
+              </p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                {whyUs.map((pillar) => (
+                  <div
+                    key={pillar.step}
+                    className={`framework-pillar flex items-center gap-3 rounded-2xl px-3.5 py-3 ${
+                      pillar.step === "05" ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff4d2] text-[#d4a017]">
+                      <HeroIcon name={pillarIcons[pillar.step]} className="h-5 w-5" />
+                    </span>
+                    <span className="h-8 w-px shrink-0 bg-[#f0e2b8]" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="text-[0.68rem] font-bold tracking-wider text-[#d4a017]">{pillar.step}</p>
+                      <h3 className="text-sm font-bold leading-snug text-[#121826] sm:text-[0.95rem]">{pillar.title}</h3>
+                    </div>
                   </div>
                 ))}
               </div>
-              <Button to="/wealth-framework" size="lg" className="mt-8">
+              <Button to="/wealth-framework" variant="gold" size="lg" className="mt-7">
                 Explore Full Framework
+                <HeroIcon name="arrow" className="h-4 w-4" />
               </Button>
             </Reveal>
-            <Reveal delay={100} className="group img-frame media-scrub">
-              <img
-                src={siteImages.sectionFramework}
-                alt="Visual representation of the 10X Wealth Framework"
-                className="img-zoom aspect-[16/11] w-full object-cover"
-                loading="lazy"
-              />
+            <Reveal delay={80}>
+              <div className="framework-scene relative overflow-hidden rounded-[1.75rem] shadow-[0_18px_44px_rgba(16,25,46,0.14)]">
+                <img
+                  src={siteImages.frameworkScene}
+                  alt="A target, rising chart, gold coins, and a lightbulb showing the path from purpose to action"
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  className="h-auto w-full object-contain"
+                />
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-container section-padding">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Your Journey"
-            title="From clarity to consistent action"
-            description="A simple four-step path — move at your pace with guidance when you need it."
-            align="center"
-            className="mb-12"
-          />
-        </Reveal>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {transformationSteps.map((item, i) => (
-            <Reveal key={item.step} delay={i * 60} className="card card-hover p-6">
-              <div
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-fg"
-                style={{ boxShadow: "var(--shadow-glow)" }}
-              >
-                {item.step}
-              </div>
-              <h3 className="mt-5 text-lg font-bold text-text">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.text}</p>
+      <section className="journey-screen relative overflow-hidden">
+        <div className="section-container section-padding">
+          <div className="max-w-xl">
+            <Reveal>
+              <p className="inline-flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#c99612]">
+                <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5">
+                  <HeroIcon name="compass" className="h-3.5 w-3.5" />
+                  Your Journey
+                </span>
+                <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
+              </p>
+              <h2 className="mt-5 font-extrabold tracking-tight text-[#121826]">
+                <span className="block text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.05]">From clarity to</span>
+                <span className="relative mt-1 inline-block text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.05] text-[#f0a000]">
+                  consistent action
+                  <span className="absolute -bottom-1 left-0 h-[7px] w-[72%] rounded-full bg-[#f6c400]" />
+                </span>
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[#5c6573] sm:text-lg">
+                A simple four-step path — move at your pace with guidance when you need it.
+              </p>
             </Reveal>
-          ))}
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {transformationSteps.map((item, i) => {
+              const style = journeyStyles[item.step];
+              return (
+                <Reveal
+                  key={item.step}
+                  delay={i * 60}
+                  className={`journey-card journey-card--${style.tone} relative rounded-[1.4rem] px-5 pb-6 pt-12 text-center`}
+                >
+                  <span className="journey-card__step absolute left-4 top-4 inline-flex h-7 min-w-7 items-center justify-center rounded-lg px-2 text-xs font-bold">
+                    {item.step}
+                  </span>
+                  <span className="journey-card__icon mx-auto mt-4 flex h-14 w-14 items-center justify-center">
+                    <HeroIcon name={style.icon} className="h-10 w-10" />
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-[#121826]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#5c6573]">{item.text}</p>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden section-ink">
-        <div className="pointer-events-none absolute inset-0 opacity-40">
-          <div className="hero-orb left-[-4rem] top-10 h-48 w-48 bg-primary/30" />
-          <div className="hero-orb anim-float-delayed right-[-3rem] bottom-8 h-56 w-56 bg-[#1a5f8f]/35" />
-        </div>
+      <section className="flagship-screen relative overflow-hidden">
+        <svg className="pointer-events-none absolute -right-6 top-8 h-48 w-96 text-[#c9b0ff]/50" viewBox="0 0 380 180" fill="none" aria-hidden="true">
+          <path d="M20 40c80 36 140-20 220 8s110 28 150-12" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M40 78c70 24 120-16 190 6s90 18 130-8" stroke="currentColor" strokeWidth="1.1" />
+        </svg>
+        <svg className="pointer-events-none absolute -left-8 bottom-0 h-28 w-72 text-[#e4c56a]/40" viewBox="0 0 280 110" fill="none" aria-hidden="true">
+          <path d="M-10 70c60-24 110 14 170-2s70-10 110 8" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+
         <div className="section-container section-padding relative">
           <Reveal>
-            <SectionHeader
-              eyebrow="Under 10X Wealth Creators"
-              title="Flagship programs in our ecosystem"
-              description="Magical Mornings and Dhruva Foundation serve different stages of the same growth journey."
-              onDark
-            />
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#c99612]">
+              <HeroIcon name="crown" className="h-3.5 w-3.5" />
+              Under 10X Wealth Creators
+            </p>
+            <h2 className="mt-5 max-w-3xl font-extrabold tracking-tight text-[#121826]">
+              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.05]">Flagship Programs in Our</span>
+              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.05] text-[#f0a000]">Ecosystem</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
+              Magical Mornings and Dhruva Foundation serve different stages of the same growth journey.
+            </p>
           </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {featuredPrograms.map((program, i) => (
-              <Reveal
-                key={program.id}
-                delay={i * 80}
-                as="a"
-                href={program.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-[1.75rem] border border-white/12 bg-white/5 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white/8 sm:p-8"
-              >
-                <span className="badge badge-on-dark w-fit">{program.badge}</span>
-                <h3 className="font-display mt-4 text-2xl font-bold text-white group-hover:text-[#e6c35a]">
-                  {program.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-[#e6c35a]">{program.tagline}</p>
-                <p className="mt-4 text-base leading-relaxed text-white/70">{program.description}</p>
-                <span className="mt-6 inline-block text-sm font-bold text-[#e6c35a]">{program.cta} →</span>
-              </Reveal>
-            ))}
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {featuredPrograms.map((program, i) => {
+              const style = programStyles[program.id];
+              const gold = style.tone === "gold";
+              return (
+                <Reveal
+                  key={program.id}
+                  delay={i * 80}
+                  as="a"
+                  href={program.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flagship-card flagship-card--${style.tone} group block rounded-[1.5rem] p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7`}
+                >
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] ${
+                      gold ? "bg-[#ffe7a3] text-[#c48a00]" : "bg-[#efe4ff] text-[#7c4dff]"
+                    }`}
+                  >
+                    <HeroIcon name={style.icon} className="h-3.5 w-3.5" />
+                    {program.badge}
+                  </span>
+                  <div className="mt-4 flex items-start gap-4">
+                    <span
+                      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${
+                        gold ? "bg-[#fff1c9] text-[#e2a30c]" : "bg-[#efe6ff] text-[#7c4dff]"
+                      }`}
+                    >
+                      <HeroIcon name={style.icon} className="h-7 w-7" />
+                    </span>
+                    <span className={`mt-1 hidden h-16 w-px shrink-0 sm:block ${gold ? "bg-[#f0e0b4]" : "bg-[#e4d6ff]"}`} aria-hidden="true" />
+                    <div className="min-w-0">
+                      <h3 className="text-2xl font-bold text-[#121826]">{program.name}</h3>
+                      <p className={`mt-1 text-sm font-bold ${gold ? "text-[#e2a30c]" : "text-[#7c4dff]"}`}>
+                        {program.tagline}
+                      </p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5c6573]">{program.description}</p>
+                    </div>
+                  </div>
+                  <span
+                    className={`mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white ${
+                      gold ? "bg-[#e8a317]" : "bg-[#7c4dff]"
+                    }`}
+                  >
+                    {program.cta}
+                    <HeroIcon name="arrow" className="h-4 w-4" />
+                  </span>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="section-container section-padding">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Mentors"
-            title="Sampath Kumar & Ram Prasad"
-            description="Psychology-backed mindset coaching meets engineers-focused business strategy."
-            align="center"
-            className="mb-12"
-          />
-        </Reveal>
-        <div className="grid gap-7 md:grid-cols-2">
-          {mentorData.map((mentor, i) => (
-            <Reveal key={mentor.name} delay={i * 80} className="card card-hover overflow-hidden">
-              <div className="group relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={mentorImages[mentor.imageKey]}
-                  alt={mentor.name}
-                  className="img-zoom h-full w-full object-cover object-top"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute bottom-0 p-5 text-white">
-                  <h3 className="text-xl font-bold">{mentor.name}</h3>
-                  <p className="text-sm text-white/90">{mentor.role}</p>
-                  <p className="mt-1 text-xs text-white/75">{mentor.credentials}</p>
-                </div>
-              </div>
-              <p className="p-6 text-base leading-relaxed text-text-muted">{mentor.bio}</p>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
-          <Button to="/contact" size="lg">Book a Discovery Call</Button>
+      <section className="mentor-screen relative overflow-hidden">
+        <div className="section-container section-padding">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="inline-flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#c99612]">
+              <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5">
+                <HeroIcon name="people" className="h-3.5 w-3.5" />
+                Mentors
+              </span>
+              <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
+            </p>
+            <h2 className="mt-5 font-extrabold tracking-tight text-[#121826]">
+              <span className="relative inline-block text-[clamp(2rem,4.2vw,3.15rem)] leading-[1.08]">
+                Sampath Kumar &amp; Ram Prasad
+                <span className="absolute -bottom-1 left-1/2 h-[7px] w-24 -translate-x-1/2 rounded-full bg-[#f6c400]" />
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
+              Psychology-backed mindset coaching meets engineers-focused business strategy.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {mentorData.map((mentor, i) => {
+              const gold = mentor.imageKey === "sampath";
+              return (
+                <Reveal
+                  key={mentor.name}
+                  delay={i * 80}
+                  className={`mentor-card mentor-card--${gold ? "gold" : "purple"} grid overflow-hidden rounded-[1.6rem] shadow-[0_16px_40px_rgba(16,25,46,0.06)] sm:grid-cols-[minmax(0,1.05fr)_minmax(180px,0.85fr)]`}
+                >
+                  <div className="p-6 sm:p-7">
+                    <h3 className="text-2xl font-bold text-[#121826]">{mentor.name}</h3>
+                    <p
+                      className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-bold ${
+                        gold ? "bg-[#ffe08a] text-[#8a6500]" : "bg-[#7c4dff] text-white"
+                      }`}
+                    >
+                      {mentor.role}
+                    </p>
+                    <p className={`mt-4 flex items-start gap-2 text-sm font-medium ${gold ? "text-[#8a6a12]" : "text-[#6d4dff]"}`}>
+                      <HeroIcon name={gold ? "brain" : "layers"} className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>{mentor.credentials}</span>
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-[#4d5666]">{mentor.bio}</p>
+                  </div>
+                  <div className={`relative min-h-64 ${gold ? "bg-[#fff1cc]" : "bg-[#efe6ff]"}`}>
+                    <img
+                      src={mentorImages[mentor.imageKey]}
+                      alt={mentor.name}
+                      className="absolute inset-0 h-full w-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Button to="/contact" size="lg" className="btn-navy">
+              <HeroIcon name="calendar" className="h-4 w-4" />
+              Book a Discovery Call
+              <HeroIcon name="arrow" className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </section>
 

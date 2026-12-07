@@ -55,7 +55,7 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-4 overflow-hidden">
-      <div className="section-ink relative">
+      <div className="relative border-t border-[#efe4cc] bg-[#fffaf2]">
         <div className="pointer-events-none absolute inset-0 opacity-50">
           <div className="hero-orb left-[-4rem] top-10 h-44 w-44 bg-primary/25" />
           <div className="hero-orb right-[-3rem] bottom-0 h-52 w-52 bg-[#1a5f8f]/25" />
@@ -66,21 +66,22 @@ export default function Footer() {
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3">
                 <Logo size="lg" />
-                <p className="brand-mark text-xl font-bold tracking-tight text-white">
-                  <span className="brand-mark__accent">10X</span> Wealth Creators
+                <p className="text-xl font-extrabold leading-tight tracking-tight text-[#121826]">
+                  10X Wealth
+                  <span className="block text-[#e8a317]">Creators</span>
                 </p>
               </div>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[#5c6573]">
                 A mentorship-led education movement for mindset, purpose, and practical
                 business growth. Join our community, explore our framework, and grow with
                 expert guidance.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-white/55">
+              <p className="mt-4 text-sm leading-relaxed text-[#8a8172]">
                 Coaching &amp; education only — not financial, legal, or investment advice.
               </p>
               <Link
                 to={enrollPath}
-                className="mt-5 inline-flex text-sm font-semibold text-[#e6c35a] transition-colors duration-200 hover:text-white"
+                className="mt-5 inline-flex text-sm font-semibold text-[#c99612] transition-colors duration-200 hover:text-[#121826]"
               >
                 Membership Plans &rarr;
               </Link>
@@ -88,21 +89,21 @@ export default function Footer() {
                 href={mobileAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 block text-sm font-semibold text-[#e6c35a] transition-colors duration-200 hover:text-white"
+                className="mt-2 block text-sm font-semibold text-[#c99612] transition-colors duration-200 hover:text-[#121826]"
               >
                 Download Mobile App &rarr;
               </a>
             </div>
 
             <div className="lg:col-span-3">
-              <p className="text-sm font-semibold uppercase tracking-wider text-white/90">Explore</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#121826]">Explore</p>
               <nav aria-label="Footer navigation" className="mt-5">
                 <ul className="space-y-3">
                   {footerLinks.map((link) => (
                     <li key={link.to}>
                       <Link
                         to={link.to}
-                        className="cursor-pointer text-base text-white/65 transition-colors duration-200 hover:text-[#e6c35a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="cursor-pointer text-base text-[#5c6573] transition-colors duration-200 hover:text-[#c99612] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         {link.label}
                       </Link>
@@ -113,15 +114,15 @@ export default function Footer() {
             </div>
 
             <div className="lg:col-span-4">
-              <p className="text-sm font-semibold uppercase tracking-wider text-white/90">Connect</p>
-              <ul className="mt-5 space-y-3 text-base text-white/65">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#121826]">Connect</p>
+              <ul className="mt-5 space-y-3 text-base text-[#5c6573]">
                 <li>
-                  <a href={`mailto:${contact.email}`} className="contact-break cursor-pointer transition-colors duration-200 hover:text-[#e6c35a]">
+                  <a href={`mailto:${contact.email}`} className="contact-break cursor-pointer transition-colors duration-200 hover:text-[#c99612]">
                     {contact.email}
                   </a>
                 </li>
                 <li>
-                  <a href={contact.phoneHref} className="cursor-pointer transition-colors duration-200 hover:text-[#e6c35a]">
+                  <a href={contact.phoneHref} className="cursor-pointer transition-colors duration-200 hover:text-[#c99612]">
                     {contact.phone}
                   </a>
                 </li>
@@ -130,7 +131,7 @@ export default function Footer() {
                     href={contact.whatsappChat}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cursor-pointer transition-colors duration-200 hover:text-[#e6c35a]"
+                    className="cursor-pointer transition-colors duration-200 hover:text-[#c99612]"
                   >
                     {contact.whatsappChatLabel}
                   </a>
@@ -144,17 +145,17 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70 backdrop-blur-sm transition-all duration-200 hover:border-[#e6c35a]/50 hover:text-[#e6c35a] hover:shadow-md"
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#efe4cc] bg-white text-[#5c6573] transition-all duration-200 hover:border-[#e2b340] hover:text-[#c99612]"
                   >
                     {social.icon}
                   </a>
                 ))}
               </div>
               <nav aria-label="Legal links" className="mt-8">
-                <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/50">
+                <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#8a8172]">
                   {legalLinks.map((link) => (
                     <li key={link.to}>
-                      <Link to={link.to} className="hover:text-[#e6c35a]">
+                      <Link to={link.to} className="hover:text-[#c99612]">
                         {link.label}
                       </Link>
                     </li>
@@ -164,7 +165,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 border-t border-white/10 pt-8 text-sm text-white/45">
+          <div className="mt-12 border-t border-[#efe4cc] pt-8 text-sm text-[#8a8172]">
             <p>&copy; {year} 10X Wealth Creators. All rights reserved.</p>
           </div>
         </div>

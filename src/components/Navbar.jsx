@@ -5,21 +5,111 @@ import Logo from "./Logo";
 import { contact } from "../data/siteContent";
 
 const navLinks = [
-  { to: "/", label: "Home", end: true },
-  { to: "/courses", label: "Programs" },
-  { to: "/wealth-framework", label: "Framework" },
-  { to: "/testimonials", label: "Stories" },
-  { to: "/about", label: "About" },
-  { to: "/community", label: "Community" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", end: true, icon: "home" },
+  { to: "/courses", label: "Programs", icon: "programs" },
+  { to: "/wealth-framework", label: "Framework", icon: "framework" },
+  { to: "/testimonials", label: "Stories", icon: "stories" },
+  { to: "/about", label: "About", icon: "about" },
+  { to: "/community", label: "Community", icon: "community" },
+  { to: "/contact", label: "Contact", icon: "contact" },
 ];
+
+function NavIcon({ name, className = "h-4 w-4" }) {
+  const common = {
+    className,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": true,
+  };
+
+  if (name === "home") {
+    return (
+      <svg {...common}>
+        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1v-9.5Z" />
+      </svg>
+    );
+  }
+
+  if (name === "programs") {
+    return (
+      <svg {...common}>
+        <path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Z" />
+        <path d="M7.5 11.8V16c0 .8 2 2.4 4.5 2.4s4.5-1.6 4.5-2.4v-4.2" />
+      </svg>
+    );
+  }
+
+  if (name === "framework") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.4" />
+        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4" />
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4" />
+      </svg>
+    );
+  }
+
+  if (name === "stories") {
+    return (
+      <svg {...common}>
+        <path d="M9 7.5v9l8-4.5-8-4.5Z" />
+      </svg>
+    );
+  }
+
+  if (name === "community") {
+    return (
+      <svg {...common}>
+        <circle cx="9" cy="8.5" r="2.4" />
+        <circle cx="16" cy="9.2" r="1.9" />
+        <path d="M3.8 18.5c.5-2.7 2.6-4.2 5.2-4.2s4.7 1.5 5.2 4.2" />
+        <path d="M14.6 14.5c1.5.2 2.8 1.1 3.4 3.2" />
+      </svg>
+    );
+  }
+
+  if (name === "about") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 11v5" />
+        <path d="M12 8h.01" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg {...common}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4.5 7 7.5 6L19.5 7" />
+    </svg>
+  );
+}
+
+function BrandWordmark() {
+  return (
+    <span className="leading-[1.05]">
+      <span className="block text-[0.84rem] font-extrabold tracking-tight text-[#121826] sm:text-[1.02rem]">
+        10X Wealth
+      </span>
+      <span className="block text-[0.84rem] font-extrabold tracking-tight text-[#e8a317] sm:text-[1.02rem]">
+        Creators
+      </span>
+    </span>
+  );
+}
 
 function desktopLinkClass({ isActive }) {
   return [
-    "rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-250 whitespace-nowrap",
+    "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8125rem] font-semibold whitespace-nowrap transition-all duration-200",
     isActive
-      ? "bg-primary text-primary-fg shadow-[var(--shadow-glow)]"
-      : "text-text-muted hover:bg-surface-elevated hover:text-text",
+      ? "bg-[#10192e] text-white shadow-[0_8px_18px_rgba(16,25,46,0.22)]"
+      : "text-[#1c2433] hover:bg-[#f6f3ea]",
   ].join(" ");
 }
 
@@ -54,38 +144,43 @@ export default function Navbar() {
         }`}
       >
         <nav
-          className={`site-nav mx-auto flex max-w-7xl items-center justify-between gap-2 border border-border/70 bg-white/92 backdrop-blur-xl transition-all duration-300 ${
+          className={`site-nav mx-auto flex max-w-7xl items-center justify-between gap-3 border border-[#efe8d6] bg-white shadow-[0_10px_30px_rgba(16,25,46,0.08)] transition-all duration-300 ${
             scrolled
-              ? "h-13 rounded-2xl px-3 shadow-[0_12px_40px_rgba(11,18,32,0.1)] sm:h-14 sm:px-4 lg:rounded-full"
-              : "h-14 rounded-2xl px-3 shadow-[var(--shadow-nav),var(--shadow-card)] sm:h-16 sm:px-5 lg:rounded-full lg:px-6"
+              ? "min-h-14 rounded-2xl px-3 py-1.5 sm:px-4 lg:rounded-full"
+              : "min-h-[4.25rem] rounded-2xl px-3 py-2 sm:min-h-[4.5rem] sm:px-4 lg:rounded-full lg:px-5"
           }`}
           aria-label="Main navigation"
         >
-          <Link
-            to="/"
-            className="group flex min-w-0 cursor-pointer items-center gap-2 sm:gap-3"
-            onClick={() => setMenuOpen(false)}
-          >
-            <Logo size="md" />
-            <span className="brand-mark min-w-0 truncate text-[0.95rem] font-bold tracking-tight text-text sm:text-base">
-              <span className="brand-mark__accent">10X</span> Wealth Creators
-            </span>
-          </Link>
+          <div className="flex min-w-0 flex-1 items-center">
+            <Link
+              to="/"
+              className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Logo size="md" alt="" />
+              <BrandWordmark />
+            </Link>
 
-          <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
-            {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} end={link.end} className={desktopLinkClass}>
-                {link.label}
-              </NavLink>
-            ))}
+            <span className="mx-3 hidden h-9 w-px shrink-0 bg-[#e7e2d6] xl:mx-4 xl:block" aria-hidden="true" />
+
+            <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
+              {navLinks.map((link) => (
+                <NavLink key={link.to} to={link.to} end={link.end} className={desktopLinkClass}>
+                  <NavIcon name={link.icon} />
+                  {link.label}
+                </NavLink>
+              ))}
+            </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
             <Button
               href={contact.whatsappGroup}
+              variant="gold"
               size="sm"
-              className="hidden md:inline-flex"
+              className="hidden whitespace-nowrap lg:inline-flex"
             >
+              <NavIcon name="community" className="h-4 w-4" />
               Join Community
             </Button>
 
@@ -151,13 +246,8 @@ export default function Navbar() {
           <div className="max-h-[min(34rem,calc(100dvh-6.5rem))] overflow-y-auto overscroll-contain p-3 sm:p-4">
             <div className="mb-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#f8f1de] to-white px-4 py-3 ring-1 ring-primary/15">
               <div className="flex min-w-0 items-center gap-3">
-                <Logo size="sm" />
-                <div className="min-w-0">
-                  <p className="brand-mark truncate text-sm font-bold text-text">
-                    <span className="brand-mark__accent">10X</span> Wealth Creators
-                  </p>
-                  <p className="truncate text-xs text-text-muted">Mindset · Skills · Wealth</p>
-                </div>
+                <Logo size="sm" alt="" />
+                <BrandWordmark />
               </div>
             </div>
 
@@ -174,12 +264,15 @@ export default function Navbar() {
                       "mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-semibold transition-all duration-300",
                       menuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0",
                       isActive
-                        ? "bg-primary text-primary-fg shadow-[var(--shadow-glow)]"
+                        ? "bg-[#10192e] text-white shadow-[0_8px_18px_rgba(16,25,46,0.22)]"
                         : "bg-surface-elevated/60 text-text hover:bg-accent-soft hover:text-primary",
                     ].join(" ")
                   }
                 >
-                  <span>{link.label}</span>
+                  <span className="flex items-center gap-3">
+                    <NavIcon name={link.icon} className="h-5 w-5" />
+                    <span>{link.label}</span>
+                  </span>
                   <svg className="h-4 w-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
@@ -187,9 +280,19 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="mt-4 border-t border-border/70 pt-4">
+            <div className="mt-4 flex flex-col gap-2 border-t border-border/70 pt-4">
+              <Button
+                href={contact.whatsappGroup}
+                variant="gold"
+                className="w-full"
+                onClick={() => setMenuOpen(false)}
+              >
+                <NavIcon name="community" className="h-4 w-4" />
+                Join Community
+              </Button>
               <Button
                 to="/contact"
+                variant="secondary"
                 className="w-full"
                 onClick={() => setMenuOpen(false)}
               >

@@ -97,10 +97,37 @@ export const brand = {
   missionGoal: "10 Million People",
   missionStatement:
     "Helping people find passion and purpose — then build sustainable income with clarity, skills, and community.",
-  heroHeadline: "Build wealth with clarity, confidence, and community",
+  heroEyebrow: "Business · Mindset · Skills · Wealth",
+  heroHeadlineLead: "Build, Grow & Scale",
+  heroHeadlineMid: "Your Business to",
+  heroHeadlineAccent: "10X Wealth",
+  heroHeadline: "Build, Grow & Scale Your Business to 10X Wealth",
   heroSubheadline:
-    "Two themes guide the whole journey. Holistic Living builds inner clarity. Business Startup School turns that clarity into a practical first start — with mentorship, honesty, and community.",
+    "A practical, step-by-step learning journey to build a profitable business, create multiple income streams, and design a freedom-oriented life.",
 };
+
+export const heroHighlights = [
+  {
+    id: "mindset",
+    title: "Wealth Mindset",
+    description: "Build the right money & business mindset",
+  },
+  {
+    id: "skills",
+    title: "Business Skills",
+    description: "Learn practical, real-world business strategies",
+  },
+  {
+    id: "mentorship",
+    title: "Expert Mentorship",
+    description: "Get guidance from experienced builders",
+  },
+  {
+    id: "community",
+    title: "Supportive Community",
+    description: "Grow with a like-minded entrepreneur network",
+  },
+];
 
 /** Featured sub-programs under the 10X Wealth Creators platform */
 export const featuredPrograms = [
@@ -145,26 +172,84 @@ export const founderStory = {
     "We started this because wealth without purpose is empty — and purpose without practical skills cannot sustain a life. Both are essential.",
 };
 
+export const brandSection = {
+  eyebrow: "The Brand",
+  titleLead: "Why we built",
+  titleAccent: "10X",
+  titleRest: "Wealth Creators",
+  intro:
+    "A structured learning and implementation platform to help professionals and aspiring entrepreneurs build clarity, practical skills, and lasting wealth — with the support of a like-minded community.",
+  extended:
+    "We combine psychology, business strategy, digital growth, and modern tools to create a step-by-step path from inner clarity to outer results, so you don't have to figure it out alone.",
+  quote: founderStory.quote,
+  values: [
+    {
+      id: "mindset",
+      title: "Mindset-First Coaching",
+      description: "Build the right beliefs before tactics and tools",
+      icon: "brain",
+    },
+    {
+      id: "purpose",
+      title: "Purpose-Driven Entrepreneurship",
+      description: "Business growth aligned with your personal vision",
+      icon: "rocket",
+    },
+    {
+      id: "skills",
+      title: "Practical & Modern Skills",
+      description: "Learn AI, automation, and real-world skill-building",
+      icon: "laptop",
+    },
+    {
+      id: "community",
+      title: "Community Support",
+      description: "A like-minded network that keeps you accountable and growing",
+      icon: "people",
+    },
+  ],
+};
+
+export const whyExists = {
+  eyebrow: "Why 10XWC Exists",
+  titleLead: "Sound",
+  titleAccent: "familiar?",
+  description:
+    "Most people are not short on ambition — they need clarity, structure, and the right mentors to turn their goals into reality.",
+};
+
 export const problemsWeSolve = [
   {
+    id: "paycheck",
     title: "Stuck in a paycheck cycle",
     description:
       "You earn, you spend, you repeat — with little clarity on how to build something beyond your salary.",
+    icon: "coins",
+    tone: "gold",
   },
   {
+    id: "direction",
     title: "Lack of direction",
     description:
       "You know you want more, but you're unsure what path fits your strengths, values, and life stage.",
+    icon: "compass",
+    tone: "blue",
   },
   {
+    id: "fear",
     title: "Fear of starting",
     description:
       "Self-doubt, overwhelm, or past failures make it hard to take the first step toward a side business or new skill.",
+    icon: "summit",
+    tone: "purple",
   },
   {
+    id: "alone",
     title: "Building alone",
     description:
       "Without mentorship and community, motivation fades and progress stalls when challenges appear.",
+    icon: "layers",
+    tone: "green",
   },
 ];
 

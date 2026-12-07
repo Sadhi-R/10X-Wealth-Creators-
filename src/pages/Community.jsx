@@ -90,27 +90,26 @@ export default function Community() {
 
       <section className="section-container section-padding">
         <Reveal className="overflow-hidden rounded-[2rem]">
-          <div className="relative grid items-center gap-8 section-ink p-8 sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-12">
+          <div className="relative grid items-center gap-8 rounded-[1.75rem] border border-[#efe4cc] bg-white p-8 shadow-[0_16px_40px_rgba(16,25,46,0.06)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-12">
             <div>
               <SectionHeader
                 eyebrow="Social"
                 title="Follow 10X Wealth Creators"
                 description="Teachings, inspiration, and community highlights between sessions."
-                onDark
               />
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button href={contact.social.youtube} variant="secondary" className="border-white/25 bg-white/10 text-white hover:bg-white/18">
+                <Button href={contact.social.youtube} variant="secondary">
                   YouTube
                 </Button>
-                <Button href={contact.social.instagram} variant="secondary" className="border-white/25 bg-white/10 text-white hover:bg-white/18">
+                <Button href={contact.social.instagram} variant="secondary">
                   Instagram
                 </Button>
-                <Button href={contact.social.x} variant="secondary" className="border-white/25 bg-white/10 text-white hover:bg-white/18">
+                <Button href={contact.social.x} variant="secondary">
                   X (Twitter)
                 </Button>
               </div>
             </div>
-            <div className="group overflow-hidden rounded-[1.5rem] border border-white/10">
+            <div className="overflow-hidden rounded-[1.5rem]">
               <img
                 src={siteImages.sectionBusiness}
                 alt="Business growth and community collaboration"

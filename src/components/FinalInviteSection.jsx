@@ -1,51 +1,28 @@
 import Button from "./ui/Button";
-import SectionHeader from "./ui/SectionHeader";
 import { contact, enrollPath } from "../data/siteContent";
-import { siteImages } from "../data/siteImages";
 
 export default function FinalInviteSection({ className = "" }) {
   return (
-    <section className={`section-container section-padding ${className}`}>
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10">
-        <img
-          src={siteImages.heroFamily}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0b1220]/94 via-[#0b1220]/88 to-[#1a2336]/82" />
-        <div className="hero-orb left-[-3rem] top-8 h-40 w-40 bg-primary/30" />
-        <div className="hero-orb anim-float-delayed bottom-0 right-[-2rem] h-48 w-48 bg-[#1a5f8f]/30" />
-
-        <div className="relative z-[1] px-6 py-12 text-center sm:px-10 sm:py-16 lg:px-16">
-          <SectionHeader
-            eyebrow="Ready to Begin?"
-            title="Start free. Learn with us. Enroll when you're ready."
-            description="Join the community, explore the framework, or book a call — and become a member when the time feels right."
-            align="center"
-            onDark
-          />
-          <div className="cta-group mt-10 justify-center">
-            <Button href={contact.whatsappGroup} size="lg">
-              Join the Community
-            </Button>
-            <Button
-              to="/contact"
-              variant="secondary"
-              size="lg"
-              className="border-white/30 bg-white/10 text-white backdrop-blur-md hover:border-white/50 hover:bg-white/18"
-            >
-              Book a Discovery Call
-            </Button>
-            <Button
-              to={enrollPath}
-              variant="ghost"
-              size="lg"
-              className="text-[#e6c35a] hover:bg-white/10"
-            >
-              Become a Member
-            </Button>
-          </div>
+    <section className={`section-container ${className}`}>
+      <div className="relative overflow-hidden rounded-[2rem] border border-[#efe4cc] bg-white px-6 py-12 text-center shadow-[0_18px_44px_rgba(16,25,46,0.06)] sm:px-10 sm:py-16">
+        <p className="badge mx-auto mb-5">Ready to Begin?</p>
+        <h2 className="font-extrabold tracking-tight text-[#121826] text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.08]">
+          Start free. Learn with us.
+          <span className="mt-1 block text-[#f0a000]">Enroll when you&apos;re ready.</span>
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
+          Join the community, explore the framework, or book a call — and become a member when the time feels right.
+        </p>
+        <div className="cta-group mt-8 justify-center">
+          <Button href={contact.whatsappGroup} size="lg">
+            Join the Community
+          </Button>
+          <Button to="/contact" variant="secondary" size="lg">
+            Book a Discovery Call
+          </Button>
+          <Button to={enrollPath} size="lg" className="btn-navy">
+            Become a Member
+          </Button>
         </div>
       </div>
     </section>

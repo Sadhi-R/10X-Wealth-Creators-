@@ -7,7 +7,7 @@ const sizes = {
 };
 
 /** Gold lotus mark on a light plate — brand logo for the white theme. */
-export default function Logo({ size = "md", className = "" }) {
+export default function Logo({ size = "md", className = "", alt = "10X Wealth Creators" }) {
   return (
     <span className={`relative inline-flex shrink-0 ${className}`}>
       <span
@@ -15,7 +15,7 @@ export default function Logo({ size = "md", className = "" }) {
       >
         <img
           src={siteImages.logo}
-          alt="10X Wealth Creators"
+          alt={alt}
           className="h-full w-full object-contain"
         />
       </span>
