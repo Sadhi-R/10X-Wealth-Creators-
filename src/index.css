@@ -91,8 +91,15 @@
 
   h1,
   h2,
-  h3 {
-    text-wrap: balance;
+  h3,
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  img,
+  video {
+    max-width: 100%;
   }
 
   a,

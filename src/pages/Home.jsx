@@ -57,7 +57,7 @@ export default function Home() {
           <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
             <Reveal className="min-w-0 max-w-2xl">
               <p className="badge">{brand.name}</p>
-              <h1 className="font-display mt-5 text-[clamp(2.3rem,5vw,3.7rem)] font-bold tracking-tight text-text leading-[1.08]">
+              <h1 className="font-display mt-5 text-[clamp(1.85rem,8vw,3.7rem)] font-bold tracking-tight text-text leading-[1.08]">
                 {brand.heroHeadline}
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">

@@ -8,7 +8,7 @@ const variants = {
 };
 
 const sizes = {
-  sm: "px-5 py-2.5 text-sm rounded-full",
+  sm: "min-h-11 px-5 py-2.5 text-sm rounded-full",
   md: "px-7 py-3 text-sm rounded-full",
   lg: "px-8 py-4 text-base rounded-full",
 };
@@ -23,8 +23,10 @@ export default function Button({
   type = "button",
   ...props
 }) {
+  const display = /\bhidden\b/.test(className) ? "" : "inline-flex";
   const classes = [
-    "inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+    display,
+    "cursor-pointer items-center justify-center gap-2 font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     variants[variant],
     sizes[size],
     variant === "primary" ? "btn-shine" : "",

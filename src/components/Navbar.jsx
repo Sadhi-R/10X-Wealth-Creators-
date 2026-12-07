@@ -72,7 +72,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
+          <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.end} className={desktopLinkClass}>
                 {link.label}
@@ -91,7 +91,7 @@ export default function Navbar() {
 
             <button
               type="button"
-              className={`nav-burger inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden ${
+              className={`nav-burger inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:hidden ${
                 menuOpen
                   ? "border-primary/30 bg-primary text-primary-fg shadow-[var(--shadow-glow)]"
                   : "border-border/80 bg-surface/90 text-text hover:bg-surface-elevated"
@@ -125,7 +125,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className={`lg:hidden ${menuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+        className={`xl:hidden ${menuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!menuOpen}
       >
         <button

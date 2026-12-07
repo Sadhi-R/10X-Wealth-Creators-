@@ -8,7 +8,7 @@ export default function PageHero({ eyebrow, title, description, children }) {
       <div className="section-container relative z-[1] section-padding !pb-10 !pt-8 sm:!pb-14 sm:!pt-10">
         <div className="reveal is-visible max-w-4xl">
           {eyebrow && <p className="badge mb-6">{eyebrow}</p>}
-          <h1 className="font-display text-[clamp(2.25rem,5.5vw,4rem)] font-bold tracking-tight text-text leading-[1.05]">
+          <h1 className="font-display text-[clamp(1.7rem,7vw,4rem)] font-bold tracking-tight text-text leading-[1.08]">
             {title}
           </h1>
           {description && (
