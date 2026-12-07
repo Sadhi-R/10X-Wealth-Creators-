@@ -49,9 +49,10 @@ export default function TermsAndConditions() {
 
       <Section title="About Our Services">
         <p>
-          10X Wealth Creators provides educational content, coaching, mentorship, and personal
-          development programs focused on mindset, self-discovery, business skills, and practical
-          growth strategies. Our services are for educational and coaching purposes only.
+          10X Wealth Creators provides educational content, coaching, and mentorship through
+          two main courses: Holistic Living Mentorship (advanced NLP techniques, psychology,
+          and growth mindset) and Business Startup School. Our services are for educational
+          and coaching purposes only.
         </p>
         <p>
           We do not provide professional financial, legal, tax, investment, medical, or
@@ -148,9 +149,10 @@ export default function TermsAndConditions() {
 
       <Section title="Coaching and Educational Disclaimer">
         <p>
-          Coaching and educational content provided by 10X Wealth Creators, including sessions
-          led by Sampath Kumar and Ram Prasad, are intended to support personal and professional
-          development. They are not a substitute for licensed therapy, medical treatment, or
+          Coaching and educational content provided by 10X Wealth Creators, including Holistic
+          Living Mentorship with Sampath Kumar and Business Startup School with Dr.Ram Prasad,
+          is intended to support personal and professional development. Advanced NLP techniques
+          and mindset sessions are not a substitute for licensed therapy, medical treatment, or
           regulated financial advisory services.
         </p>
       </Section>
@@ -240,7 +242,7 @@ export default function TermsAndConditions() {
             href={contact.phoneHref}
             className="font-semibold text-primary hover:text-primary-hover"
           >
-            {contact.phone}
+            Call us
           </a>
         </p>
       </Section>

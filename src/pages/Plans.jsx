@@ -21,7 +21,7 @@ export default function Plans() {
       <PageHero
         eyebrow="Membership"
         title="Become a member when you're ready"
-        description="Silver, Gold, and Diamond are structured paths — not just price tiers. Start with mindset clarity, build your business, or go all-in with 1-on-1 mentorship. Book a call if you're unsure which fits."
+        description="Silver, Gold, and Diamond cover both courses — Holistic Living Mentorship and Business Startup School. Start with mindset, build the business path, or go all-in with 1-on-1 mentorship."
         image={siteImages.sectionFramework}
         imageAlt="Structured path to membership and growth"
       >

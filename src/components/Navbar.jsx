@@ -93,20 +93,16 @@ function NavIcon({ name, className = "h-4 w-4" }) {
 
 function BrandWordmark() {
   return (
-    <span className="leading-[1.05]">
-      <span className="block text-[0.84rem] font-extrabold tracking-tight text-[#121826] sm:text-[1.02rem]">
-        10X Wealth
-      </span>
-      <span className="block text-[0.84rem] font-extrabold tracking-tight text-[#e8a317] sm:text-[1.02rem]">
-        Creators
-      </span>
+    <span className="text-[1.05rem] font-extrabold tracking-tight sm:text-[1.15rem]">
+      <span className="text-[#121826]">10X</span>
+      <span className="text-[#e8a317]">WC</span>
     </span>
   );
 }
 
 function desktopLinkClass({ isActive }) {
   return [
-    "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8125rem] font-semibold whitespace-nowrap transition-all duration-200",
+    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-all duration-200",
     isActive
       ? "bg-[#10192e] text-white shadow-[0_8px_18px_rgba(16,25,46,0.22)]"
       : "text-[#1c2433] hover:bg-[#f6f3ea]",
@@ -135,14 +131,14 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip">
       <div
         className={`px-3 transition-all duration-300 sm:px-5 ${
           scrolled ? "pt-2 sm:pt-3" : "pt-3 sm:pt-4"
         }`}
       >
         <nav
-          className={`site-nav mx-auto flex max-w-7xl items-center justify-between gap-3 border border-[#efe8d6] bg-white shadow-[0_10px_30px_rgba(16,25,46,0.08)] transition-all duration-300 ${
+          className={`site-nav mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-2 border border-[#efe8d6] bg-white shadow-[0_10px_30px_rgba(16,25,46,0.08)] transition-all duration-300 ${
             scrolled
               ? "min-h-14 rounded-2xl px-3 py-1.5 sm:px-4 lg:rounded-full"
               : "min-h-[4.25rem] rounded-2xl px-3 py-2 sm:min-h-[4.5rem] sm:px-4 lg:rounded-full lg:px-5"
@@ -152,16 +148,17 @@ export default function Navbar() {
           <div className="flex min-w-0 flex-1 items-center">
             <Link
               to="/"
-              className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
+              aria-label="10X Wealth Creators"
+              className="group flex shrink-0 items-center gap-2 sm:gap-2.5"
               onClick={() => setMenuOpen(false)}
             >
               <Logo size="md" alt="" />
               <BrandWordmark />
             </Link>
 
-            <span className="mx-3 hidden h-9 w-px shrink-0 bg-[#e7e2d6] xl:mx-4 xl:block" aria-hidden="true" />
+            <span className="nav-rule mx-2 h-8 w-px shrink-0 bg-[#e7e2d6] xl:mx-3" aria-hidden="true" />
 
-            <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto xl:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="nav-links">
               {navLinks.map((link) => (
                 <NavLink key={link.to} to={link.to} end={link.end} className={desktopLinkClass}>
                   <NavIcon name={link.icon} />
@@ -176,7 +173,7 @@ export default function Navbar() {
               href={contact.whatsappGroup}
               variant="gold"
               size="sm"
-              className="hidden whitespace-nowrap lg:inline-flex"
+              className="nav-join whitespace-nowrap"
             >
               <NavIcon name="community" className="h-4 w-4" />
               Join Community
@@ -184,7 +181,7 @@ export default function Navbar() {
 
             <button
               type="button"
-              className={`nav-burger inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:hidden ${
+              className={`nav-burger inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 menuOpen
                   ? "border-primary/30 bg-primary text-primary-fg shadow-[var(--shadow-glow)]"
                   : "border-border/80 bg-surface/90 text-text hover:bg-surface-elevated"
@@ -217,7 +214,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`xl:hidden ${menuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+        className={`nav-drawer ${menuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!menuOpen}
       >
         <button

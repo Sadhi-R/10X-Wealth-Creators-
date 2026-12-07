@@ -16,9 +16,9 @@ export default function Courses() {
   return (
     <>
       <PageHero
-        eyebrow="Two flagship themes"
-        title="Holistic Living and Business Startup School"
-        description="Holistic Living is mental mastery for your inner life. Business Startup School is a practical path from idea to a plan you can explain. Open a theme, then go deeper."
+        eyebrow="Two main courses"
+        title="Holistic Living Mentorship and Business Startup School"
+        description="Mindset and business, taught as equals. Holistic Living Mentorship covers advanced NLP techniques, psychology, and growth mindset with Sampath Kumar. Business Startup School is business mentorship with Dr.Ram Prasad, Engineers Business Mentor."
         image={siteImages.sectionBusiness}
         imageAlt="Business Startup School collaboration"
       >
@@ -46,9 +46,9 @@ export default function Courses() {
         <div className="section-container section-padding">
           <Reveal>
             <SectionHeader
-              eyebrow="Brand Ecosystem"
-              title="Also under 10X Wealth Creators"
-              description="Specialized experiences for mornings and startups."
+              eyebrow="Related experiences"
+              title="Also connected to 10X Wealth Creators"
+              description="Magical Mornings and Dhruva sit beside the two main courses. The courses themselves are Holistic Living Mentorship and Business Startup School."
               className="mb-8"
             />
           </Reveal>
@@ -79,9 +79,9 @@ export default function Courses() {
       <section className="section-container section-padding">
         <Reveal>
           <SectionHeader
-            eyebrow="Course Catalog"
-            title="Featured learning experiences"
-            description="Preview focused courses included across Silver, Gold, and Diamond membership."
+            eyebrow="Inside the two courses"
+            title="Sessions you go deeper with"
+            description="Emotional clarity, self-discovery, abundance, and practical tools — sessions inside Holistic Living Mentorship and Business Startup School."
             className="mb-10"
           />
         </Reveal>

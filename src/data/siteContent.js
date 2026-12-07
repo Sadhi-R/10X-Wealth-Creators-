@@ -10,8 +10,8 @@ export const planProgression =
 export const planCtaDefaults = {
   eyebrow: "Membership Plans",
   title: "Choose Silver, Gold, or Diamond",
-  description:
-    "Three clear tiers — start with mindset foundations, build your business, or go all-in with 1-on-1 mentorship from Sampath Kumar & Ram Prasad.",
+    description:
+    "Three clear tiers across both courses — Holistic Living Mentorship and Business Startup School — or go all-in with 1-on-1 mentorship from Sampath Kumar and Dr.Ram Prasad.",
 };
 
 export const enrollmentPlans = [
@@ -73,10 +73,10 @@ export const enrollmentPlans = [
     idealFor: "Best for direct mentorship, certification, and lifetime mastermind access.",
     ctaLabel: "Enroll in Diamond",
     description:
-      "Everything in Gold, plus direct mentorship from Sampath Kumar & Ram Prasad, lifetime mastermind access, certification, and done-for-you business planning templates.",
+      "Everything in Gold, plus direct mentorship from Sampath Kumar & Dr.Ram Prasad, lifetime mastermind access, certification, and done-for-you business planning templates.",
     includesPrevious: "Everything in Gold",
     features: [
-      "1-on-1 Mentorship from Sampath Kumar & Ram Prasad",
+      "1-on-1 Mentorship from Sampath Kumar & Dr.Ram Prasad",
       "Business Blueprint & Launch Strategy",
       "Lifetime Access to Mastermind Sessions",
       "Diamond-Only Mastermind Group Access",
@@ -93,39 +93,40 @@ export const enrollmentPlans = [
 
 export const brand = {
   name: "10X Wealth Creators",
-  tagline: "Mindset. Skills. Community. Wealth.",
+  tagline: "Mindset Mentorship. Business Mentorship.",
   missionGoal: "10 Million People",
   missionStatement:
-    "Helping people find passion and purpose — then build sustainable income with clarity, skills, and community.",
-  heroEyebrow: "Business · Mindset · Skills · Wealth",
-  heroHeadlineLead: "Build, Grow & Scale",
-  heroHeadlineMid: "Your Business to",
-  heroHeadlineAccent: "10X Wealth",
-  heroHeadline: "Build, Grow & Scale Your Business to 10X Wealth",
+    "Two courses, one movement: Holistic Living Mentorship for mindset, and Business Startup School for a practical first business.",
+  heroEyebrow: "Mindset · Skills · Community · Wealth",
+  heroHeadlineLead: "10X",
+  heroHeadlineMid: "Wealth",
+  heroHeadlineAccent: "Creators",
+  heroHeadline: "10X Wealth Creators",
+  heroPromise: "Build wealth with clarity, confidence, and community",
   heroSubheadline:
-    "A practical, step-by-step learning journey to build a profitable business, create multiple income streams, and design a freedom-oriented life.",
+    "A practical, step-by-step journey to a richer, more meaningful life. Improve your mindset, build business skills, and create lasting wealth — with guidance, mentorship, and a like-minded community.",
 };
 
 export const heroHighlights = [
   {
     id: "mindset",
-    title: "Wealth Mindset",
-    description: "Build the right money & business mindset",
+    title: "Holistic Living",
+    description: "Advanced NLP, psychology, and growth mindset",
   },
   {
     id: "skills",
-    title: "Business Skills",
-    description: "Learn practical, real-world business strategies",
+    title: "Business Mentorship",
+    description: "Startup school for engineers and professionals",
   },
   {
     id: "mentorship",
-    title: "Expert Mentorship",
-    description: "Get guidance from experienced builders",
+    title: "Two Expert Mentors",
+    description: "Sampath Kumar and Dr.Ram Prasad",
   },
   {
     id: "community",
     title: "Supportive Community",
-    description: "Grow with a like-minded entrepreneur network",
+    description: "Grow with people on the same two paths",
   },
 ];
 
@@ -155,21 +156,21 @@ export const featuredPrograms = [
 
 export const visionMission = {
   vision:
-    "A world where 10 million people live with financial confidence, purpose, and the skills to create lasting wealth — starting from the inside out.",
+    "A world where 10 million people live with inner clarity and the practical skill to build something of their own — mindset and business, together.",
   mission:
-    "We empower individuals through mindset coaching, practical business education, expert mentorship, and a supportive community — so they can transform their lives at their own pace, with clarity and integrity.",
+    "We teach two courses: Holistic Living Mentorship for advanced NLP, psychology, and growth mindset, and Business Startup School for engineers and professionals ready to plan a first business.",
   movement:
-    "This is more than a coaching program. It is a movement for professionals, engineers, entrepreneurs, and visionaries who refuse to settle for a single paycheck and a life without purpose.",
+    "10X Wealth Creators is not a single business program. It is mindset mentorship and business mentorship, led side by side.",
 };
 
 export const founderStory = {
   headline: "Why we built 10X Wealth Creators",
   intro:
-    "Sampath Kumar and Ram Prasad saw the same pattern again and again: brilliant professionals trapped not by lack of talent, but by limiting beliefs, unclear direction, and no practical roadmap.",
+    "Sampath Kumar and Dr.Ram Prasad built 10X Wealth Creators around two courses, not one. Mindset without a plan stays private. A business plan without a steady mind does not last.",
   extended:
-    "Sampath brought 15+ years of psychology-backed mindset coaching. Ram brought engineers-focused business strategy, digital marketing, and AI automation. Together, they created 10X Wealth Creators — a structured path from inner clarity to outer action, with a community that ensures no one builds alone.",
+    "Sampath leads Holistic Living Mentorship as an NLP practitioner, psychologist, and growth mindset mentor — including advanced NLP techniques for thoughts, emotions, and patterns. Dr.Ram Prasad leads Business Startup School as Engineers Business Mentor, guiding engineers and working professionals from a serious idea to a plan they can explain.",
   quote:
-    "We started this because wealth without purpose is empty — and purpose without practical skills cannot sustain a life. Both are essential.",
+    "We started this because wealth without mindset is unsteady — and mindset without a practical business path cannot carry a life. Both courses matter.",
 };
 
 export const brandSection = {
@@ -178,21 +179,21 @@ export const brandSection = {
   titleAccent: "10X",
   titleRest: "Wealth Creators",
   intro:
-    "A structured learning and implementation platform to help professionals and aspiring entrepreneurs build clarity, practical skills, and lasting wealth — with the support of a like-minded community.",
+    "10X Wealth Creators focuses on two courses: Holistic Living Mentorship and Business Startup School. One is mindset. One is business. They are taught together so neither is an afterthought.",
   extended:
-    "We combine psychology, business strategy, digital growth, and modern tools to create a step-by-step path from inner clarity to outer results, so you don't have to figure it out alone.",
+    "Sampath Kumar teaches advanced NLP techniques, psychology, and growth mindset. Dr.Ram Prasad teaches engineers and working professionals how to shape a first business. You can begin with either course.",
   quote: founderStory.quote,
   values: [
     {
       id: "mindset",
-      title: "Mindset-First Coaching",
-      description: "Build the right beliefs before tactics and tools",
+      title: "Mindset Mentorship",
+      description: "Advanced NLP techniques, psychology, and growth mindset",
       icon: "brain",
     },
     {
       id: "purpose",
-      title: "Purpose-Driven Entrepreneurship",
-      description: "Business growth aligned with your personal vision",
+      title: "Business Mentorship",
+      description: "Startup guidance for engineers and working professionals",
       icon: "rocket",
     },
     {
@@ -254,7 +255,7 @@ export const problemsWeSolve = [
 ];
 
 export const impactStats = [
-  { value: "2", label: "Flagship themes — inner life and a first business" },
+  { value: "2", label: "Main courses — mindset mentorship and business mentorship" },
   { value: "15+", label: "Years of combined mentor experience" },
   { value: "1,000+", label: "Community members guided on their journey" },
 ];
@@ -267,7 +268,7 @@ export const visionStat = {
 export const communityContent = {
   headline: "You don't have to figure this out alone",
   description:
-    "Join a growing community of learners, professionals, and entrepreneurs who support each other through mindset shifts, business building, and long-term growth.",
+    "Join learners on both courses — Holistic Living Mentorship for mindset, and Business Startup School for a practical first business.",
   highlights: [
     "Weekly group coaching and live sessions",
     "WhatsApp community for daily support and updates",
@@ -286,7 +287,7 @@ export const learningResources = [
   },
   {
     title: "Explore the Wealth Framework",
-    description: "Understand our five-pillar approach before you enroll in any program.",
+    description: "Understand the six pillars of life clarity before you enroll in any program.",
     href: "/wealth-framework",
     external: false,
     cta: "View Framework",
@@ -314,7 +315,7 @@ export const faqs = [
   {
     question: "Do I need business experience to join?",
     answer:
-      "No prior business or coaching experience is required. Begin with Holistic Living if you want inner clarity first, or Business Startup School if you are ready to shape a practical plan. You can move between the two themes at your pace.",
+      "No prior business or coaching experience is required. Begin with Holistic Living Mentorship for advanced NLP techniques, psychology, and growth mindset, or Business Startup School if you are ready to shape a practical plan. Both courses sit under 10X Wealth Creators, and you can move between them at your pace.",
   },
   {
     question: "What's the difference between Silver, Gold, and Diamond?",
@@ -324,7 +325,7 @@ export const faqs = [
   {
     question: "Can I build a business without quitting my job?",
     answer:
-      "Yes — that's a core focus of our approach. Ram Prasad specializes in helping professionals and engineers build side projects and multiple income streams alongside a full-time career.",
+      "Yes — that's a core focus of our approach. Dr.Ram Prasad specializes in helping professionals and engineers build side projects and multiple income streams alongside a full-time career.",
   },
   {
     question: "How do I access courses after enrolling?",
@@ -345,24 +346,24 @@ export const faqs = [
 
 export const pageMeta = {
   home: {
-    title: "Mindset & Business Coaching for Financial Freedom",
+    title: "Mindset Mentorship & Business Mentorship",
     description:
-      "Start with Holistic Living or Business Startup School. Mentorship from Sampath Kumar and Dr. Ram Prasad — inner clarity and a practical first business, in Hyderabad and online.",
+      "Two courses: Holistic Living Mentorship with Sampath Kumar — advanced NLP techniques, psychology, and growth mindset — and Business Startup School with Dr.Ram Prasad, Engineers Business Mentor.",
   },
   about: {
     title: "About Us — Our Story & Mentors",
     description:
-      "Meet the founders and mentors behind 10X Wealth Creators. Psychology-backed mindset coaching meets practical business strategy.",
+      "Sampath Kumar leads Holistic Living Mentorship. Dr.Ram Prasad leads Business Startup School. Mindset and business mentorship, side by side.",
   },
   wealthFramework: {
     title: "The 10X Wealth Framework",
     description:
-      "Our five-pillar framework integrates purpose, mindset, financial education, multiple income strategies, and entrepreneurship — inner clarity plus outer execution.",
+      "Six pillars of life clarity: self-discovery, clarity, energy cleansing, unlimited success, business abundance, and a life in balance.",
   },
   courses: {
     title: "Programs & Courses",
     description:
-      "Two flagship themes: Holistic Living for inner life and mental mastery, and Business Startup School for engineers and professionals ready to plan a first business.",
+      "Two courses: Holistic Living Mentorship — advanced NLP techniques, psychology, and growth mindset with Sampath Kumar — and Business Startup School with Dr.Ram Prasad, Engineers Business Mentor.",
   },
   community: {
     title: "Join Our Community",
@@ -399,13 +400,13 @@ export const contact = {
   phoneAltHref: "tel:+919441415563",
   whatsappChat: "https://wa.me/918096080360",
   whatsappChatLabel: "WhatsApp",
+  whatsappGroup: "https://wa.me/918096080360",
   address: {
     line1: "ECIL",
     line2: "Hyderabad",
     city: "Telangana 500062",
     country: "India",
   },
-  whatsappGroup: "https://chat.whatsapp.com/Im4AqA2MjsgAK4very2D6L",
   mobileAppUrl,
   social: {
     instagram: "https://www.instagram.com/10xwealthcreators",
@@ -415,7 +416,7 @@ export const contact = {
 };
 
 export const stats = [
-  { value: "2", label: "Flagship themes — inner life and a first business" },
+  { value: "2", label: "Main courses — mindset mentorship and business mentorship" },
   { value: "15+", label: "Years of combined mentor experience" },
   { value: "1,000+", label: "Community members on their journey" },
 ];
@@ -446,46 +447,52 @@ export const transformationSteps = [
 export const whyUs = [
   {
     step: "01",
-    title: "Find Your Purpose",
+    title: "Self Discovery",
     description:
-      "Uncover your true potential and align your skills with your passion. Gain clarity on your life's mission and transform it into meaningful work. Purpose-driven growth leads to long-term fulfillment.",
+      "Look inward to uncover your passions, purpose, values, and personality — including nine personality types — so you can live with a clearer sense of who you are.",
   },
   {
     step: "02",
-    title: "Growth Mindset",
+    title: "Clarity",
     description:
-      "Adopt the mindset that fuels success and resilience. Learn how successful entrepreneurs think, take action, and turn obstacles into opportunities. Develop habits that keep you moving forward.",
+      "A step-by-step way to name your vision and goals across life, then build a masterplan so effort has direction instead of aimless wandering.",
   },
   {
     step: "03",
-    title: "Financial Freedom",
+    title: "Energy Cleansing",
     description:
-      "Break free from limiting beliefs around money and build skills for long-term wealth creation. Explore smart strategies and income approaches through education — not guaranteed outcomes.",
+      "Work through emotional baggage, guilt, resentment, fears, doubts, and money-mindset blocks that drain your energy, so you can move with a lighter, steadier state.",
   },
   {
     step: "04",
-    title: "Multiple Income Streams",
+    title: "Unlimited Success",
     description:
-      "Relying on a single income source is risky. Learn how to explore multiple income streams using AI, automation, and digital business models — with practical, step-by-step guidance.",
+      "Learn practices high achievers use to turn intention into results: nine life environments, the VAKS process, and clearer affirmation and visualization habits.",
   },
   {
     step: "05",
-    title: "Entrepreneurship",
+    title: "Business Abundance",
     description:
-      "Turn your skills into a business without quitting your job. Learn how professionals and engineers can build side projects, automate processes, and create value with low upfront investment.",
+      "Build an online venture with brand positioning, niche clarity, audience design, lead generation, sales, and platforms such as Instagram, YouTube, podcasts, and blogs.",
+  },
+  {
+    step: "06",
+    title: "Life in Balance",
+    description:
+      "Set boundaries, manage time, ease procrastination, and protect your energy — so “I don’t have time” and “I’m drained” stop running the day.",
   },
 ];
 
 export const corePrograms = [
   {
-    title: "Holistic Living",
+    title: "Holistic Living Mentorship",
     description:
-      "Inner life, mindset, self-awareness, and inner peace. Sampath Kumar's Holistic Living Mental Mastery is the foundation before tactics.",
+      "Advanced NLP techniques, psychology, and growth mindset with Sampath Kumar — NLP, psychologist, and growth mindset mentor.",
   },
   {
     title: "Business Startup School",
     description:
-      "Idea, Plan, Grow, Connect. Dr. Ram Prasad guides engineers and working professionals from a serious idea to a plan they can explain.",
+      "Business mentorship with Dr.Ram Prasad, Engineers Business Mentor. Idea, Plan, Grow, Connect — from a serious idea to a plan you can explain.",
   },
 ];
 
@@ -495,23 +502,23 @@ export const elitePrograms = corePrograms;
 export const mentors = [
   {
     name: "Sampath Kumar",
-    role: "Growth Mindset Mentor",
-    credentials: "Psychologist · B.A., B.Sc. · 15+ years' experience",
+    role: "NLP, Psychologist & Growth Mindset Mentor",
+    credentials: "Advanced NLP techniques · Psychology · Growth mindset · 15+ years",
     imageKey: "sampath",
-    bio: "Sampath Kumar helps individuals break free from limiting beliefs and build a success-oriented mindset. He specializes in subconscious reprogramming, confidence-building, emotional resilience, goal-setting, and high-performance habits that support long-term personal and professional growth.",
+    bio: "Sampath Kumar leads Holistic Living Mentorship. He teaches advanced NLP techniques alongside psychology and growth mindset work — how thoughts, language, emotions, and patterns shape confidence, decisions, and daily follow-through. The work is educational coaching, not therapy or a promised outcome.",
     focus: [
-      "Mindset transformation",
-      "Subconscious reprogramming",
-      "Confidence & habits",
+      "Advanced NLP techniques",
+      "Psychology & self-awareness",
+      "Growth mindset",
       "Emotional clarity",
     ],
   },
   {
-    name: "Ram Prasad",
+    name: "Dr.Ram Prasad",
     role: "Engineers Business Mentor",
     credentials: "Business strategy · Digital marketing · AI automation",
     imageKey: "ram",
-    bio: "Ram Prasad guides professionals, engineers, and entrepreneurs to start, structure, and scale businesses with practical strategy. His expertise includes digital marketing, business automation, AI-enabled workflows, and building multiple income streams alongside a full-time career.",
+    bio: "Dr.Ram Prasad leads Business Startup School, the business-mentorship course of 10X Wealth Creators. He guides engineers, job holders, and aspiring founders through Idea, Plan, Grow, and Connect — practical strategy you can use alongside a full-time career, without income guarantees.",
     focus: [
       "Business strategy",
       "Engineer side hustles",
@@ -522,17 +529,17 @@ export const mentors = [
 ];
 
 export const aboutStory = {
-  headline: "Empowering people to build wealth and health",
-  subheadline: "From single income to multiple streams — a movement to transform lives",
+  headline: "Mindset mentorship and business mentorship",
+  subheadline: "Two courses: Holistic Living Mentorship and Business Startup School",
   intro:
-    "At 10X Wealth Creators, we believe true success starts with the right mindset. Our mission is to help individuals discover their true potential, build practical skills, and explore multiple income streams through expert mentorship, proven strategies, and a powerful community.",
+    "10X Wealth Creators is built around two courses. Holistic Living Mentorship is the mindset course. Business Startup School is the business course. Neither one is the whole story by itself.",
   extended:
-    "Led by Sampath Kumar (Growth Mindset Mentor) and Ram Prasad (Engineers Business Mentor), we empower students, employees, professionals, entrepreneurs, and visionaries to take control of their future — with clarity, consistency, and purpose-driven action.",
+    "Sampath Kumar — NLP, psychologist, and growth mindset mentor — leads Holistic Living Mentorship, including advanced NLP techniques. Dr.Ram Prasad — Engineers Business Mentor — leads Business Startup School for engineers, job holders, and aspiring founders.",
   values: [
-    "Mindset-first coaching before tactics and tools",
-    "Purpose-driven entrepreneurship integrated with personal growth",
-    "Practical AI, automation, and modern skill-building",
-    "Community support — you are not building alone",
-    "Honest education — no guaranteed income or financial outcomes",
+    "Holistic Living Mentorship: advanced NLP techniques, psychology, and growth mindset",
+    "Business Startup School: idea, plan, grow, and connect with an engineers business mentor",
+    "Both courses taught under one community, so mindset and business stay together",
+    "You can start with either course and move between them at your pace",
+    "Honest education — coaching only, with no guaranteed income or financial outcomes",
   ],
 };

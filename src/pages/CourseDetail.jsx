@@ -42,7 +42,7 @@ export default function CourseDetail() {
         </Link>
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="badge">{course.featured ? "Flagship theme" : "Session"}</p>
+            <p className="badge">{course.featured ? "Main course" : "Session inside a main course"}</p>
             <h1 className="font-display mt-6 text-[clamp(2rem,6vw,3.75rem)] font-bold tracking-tight text-text leading-[1.08]">
               {course.title}
             </h1>
@@ -90,7 +90,7 @@ export default function CourseDetail() {
           <div className="lg:col-span-2">
             <section>
               <h2 className="text-2xl font-bold text-text">
-                {course.featured ? "About this theme" : "About this session"}
+                {course.featured ? "About this course" : "About this session"}
               </h2>
               <div className="mt-5 space-y-5">
                 {course.description.split("\n\n").map((paragraph) => (
@@ -120,9 +120,9 @@ export default function CourseDetail() {
 
             {sessions.length > 0 && (
               <section className="mt-14">
-                <h2 className="text-2xl font-bold text-text">Sessions inside this theme</h2>
+                <h2 className="text-2xl font-bold text-text">Sessions inside this course</h2>
                 <p className="mt-3 text-base leading-relaxed text-text-muted">
-                  These sessions go deeper inside {course.title}. The theme is the path; the sessions are how you practice it.
+                  These sessions go deeper inside {course.title}. The course is the path; the sessions are how you practice it.
                 </p>
                 <div className="mt-8 grid gap-8">
                   {sessions.map((session) => (
@@ -160,8 +160,8 @@ export default function CourseDetail() {
               </p>
               <p className="mt-3 text-base leading-relaxed text-text-muted">
                 {course.featured
-                  ? "Both flagship themes are included with Silver, Gold, and Diamond membership. Book a discovery call to find the right fit, or compare plans when you are ready."
-                  : "This session sits inside its flagship theme and is included with Silver, Gold, and Diamond membership."}
+                  ? "Both main courses — Holistic Living Mentorship and Business Startup School — are included with Silver, Gold, and Diamond membership. Book a discovery call to find the right fit, or compare plans when you are ready."
+                  : "This session sits inside one of the two main courses and is included with Silver, Gold, and Diamond membership."}
               </p>
               <Button to={enrollPath} size="lg" className="mt-6 w-full">
                 Find Your Plan

@@ -33,9 +33,10 @@ export default function Disclaimer() {
             </p>
             <p className="mt-4">
               You should consult qualified licensed professionals before making financial,
-              legal, health, or investment decisions. Our mentors — including Sampath Kumar
-              (Growth Mindset Mentor) and Ram Prasad (Engineers Business Mentor) — provide
-              coaching and education, not regulated advisory services.
+              legal, health, or investment decisions. Sampath Kumar (NLP, psychologist, and
+              growth mindset mentor) and Dr.Ram Prasad (Engineers Business Mentor) provide
+              coaching and education. Holistic Living Mentorship, including its advanced NLP
+              techniques, is not psychological therapy, medical care, or a clinical service.
             </p>
           </section>
 
@@ -130,7 +131,7 @@ export default function Disclaimer() {
                 href={contact.phoneHref}
                 className="font-semibold text-primary hover:text-primary-hover"
               >
-                {contact.phone}
+                Call us
               </a>
               .
             </p>

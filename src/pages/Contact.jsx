@@ -28,15 +28,15 @@ const contactChannels = [
   {
     label: contact.whatsappChatLabel,
     href: contact.whatsappChat,
-    value: contact.phone,
+    value: "Chat on WhatsApp",
     description: "Message us directly on WhatsApp",
     external: true,
     icon: "whatsapp",
   },
   {
-    label: "WhatsApp Group",
+    label: "WhatsApp Community",
     href: contact.whatsappGroup,
-    value: "Join our community",
+    value: "Join the Community",
     description: "Connect with members and get updates",
     external: true,
     icon: "whatsapp",
@@ -44,7 +44,7 @@ const contactChannels = [
   {
     label: "Phone",
     href: contact.phoneHref,
-    value: contact.phone,
+    value: "Call us",
     description: "Call us directly",
     external: false,
     icon: "phone",

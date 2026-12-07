@@ -13,7 +13,6 @@ import {
   brandSection,
   communityContent,
   contact,
-  featuredPrograms,
   heroHighlights,
   mentors as mentorData,
   pageMeta,
@@ -252,9 +251,9 @@ function HeroIcon({ name, className = "h-6 w-6" }) {
   );
 }
 
-const programStyles = {
-  "magical-mornings": { tone: "gold", icon: "sun" },
-  dhruva: { tone: "purple", icon: "launch" },
+const courseStyles = {
+  "holistic-living": { tone: "gold", icon: "brain", badge: "Mindset mentorship" },
+  "business-startup-school": { tone: "purple", icon: "launch", badge: "Business mentorship" },
 };
 
 const journeyStyles = {
@@ -265,11 +264,12 @@ const journeyStyles = {
 };
 
 const pillarIcons = {
-  "01": "mindset",
-  "02": "skills",
-  "03": "coins",
-  "04": "layers",
-  "05": "launch",
+  "01": "eye",
+  "02": "compass",
+  "03": "sun",
+  "04": "crown",
+  "05": "laptop",
+  "06": "calendar",
 };
 
 export default function Home() {
@@ -281,34 +281,44 @@ export default function Home() {
         <div className="home-hero__curve home-hero__curve--left" aria-hidden="true" />
         <div className="home-hero__curve home-hero__curve--right" aria-hidden="true" />
 
-        <div className="section-container relative z-10 grid min-w-0 items-center gap-8 pb-28 pt-28 sm:gap-10 sm:pb-32 sm:pt-32 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-end lg:gap-6 lg:pb-36 lg:pt-36">
+        <div className="section-container relative z-10 grid min-w-0 items-center gap-8 pb-16 pt-28 sm:gap-8 sm:pb-20 sm:pt-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8 lg:pb-16 lg:pt-32">
           <Reveal instant className="min-w-0 text-white">
             <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:px-4 sm:text-xs sm:tracking-[0.16em]">
-              <HeroIcon name="rocket" className="h-4 w-4 shrink-0 text-[#f6c400]" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#f6c400]" aria-hidden="true" />
               <span>{brand.heroEyebrow}</span>
             </p>
-            <h1 className="max-w-full font-extrabold tracking-tight text-white">
-              <span className="block text-[clamp(1.55rem,7vw,3.65rem)] leading-[1.08]">
-                {brand.heroHeadlineLead}
+            <h1 className="hero-wordmark max-w-full font-extrabold tracking-tight text-white">
+              <span className="block">
+                <span className="hero-wordmark__mark relative inline-block text-[#f6c400]">
+                  {brand.heroHeadlineLead}
+                  <span className="absolute -bottom-1 left-0 h-[7px] w-[78%] -rotate-6 rounded-full bg-[#f6c400]" aria-hidden="true" />
+                </span>{" "}
+                <span className="relative inline-block">
+                  {brand.heroHeadlineMid}
+                  <span className="pointer-events-none absolute -right-7 -top-3 text-[#f6c400]" aria-hidden="true">
+                    <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                      <path d="M8 16.5 10.2 8" />
+                      <path d="M14 6.5 16.5 14" />
+                      <path d="M18.5 4.5 20 8" />
+                    </svg>
+                  </span>
+                </span>
               </span>
-              <span className="mt-1 block text-[clamp(1.55rem,7vw,3.65rem)] leading-[1.08]">
-                {brand.heroHeadlineMid}
-              </span>
-              <span className="relative mt-2 inline-block max-w-full text-[clamp(2.35rem,11vw,5.35rem)] leading-none text-[#f6c400] [text-shadow:0_10px_28px_rgba(246,196,0,0.28)]">
-                {brand.heroHeadlineAccent}
-                <span className="mt-2 block h-2 w-[74%] rounded-full bg-[#f6c400] shadow-[0_8px_18px_rgba(246,196,0,0.4)]" />
-              </span>
+              <span className="mt-1 block">{brand.heroHeadlineAccent}</span>
             </h1>
             <div className="mt-6 flex max-w-xl gap-3.5">
-              <span className="mt-0.5 w-1 shrink-0 self-stretch rounded-full bg-[#f6c400]" aria-hidden="true" />
-              <p className="text-[0.98rem] leading-relaxed text-white/80 sm:text-base">
-                {brand.heroSubheadline}
+              <span className="mt-1 w-1 shrink-0 self-stretch rounded-full bg-[#f6c400]" aria-hidden="true" />
+              <p className="text-lg font-bold leading-snug text-white sm:text-xl">
+                {brand.heroPromise}
               </p>
             </div>
+            <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-white/80 sm:text-base">
+              {brand.heroSubheadline}
+            </p>
             <div className="cta-group mt-8">
-              <Button to="/courses" variant="gold" size="lg">
-                <HeroIcon name="play" className="h-4 w-4" />
-                Explore Programs
+              <Button to="/wealth-framework" variant="gold" size="lg">
+                <HeroIcon name="rocket" className="h-4 w-4" />
+                Explore the Framework
                 <HeroIcon name="arrow" className="h-4 w-4" />
               </Button>
               <Button href={contact.whatsappGroup} variant="heroOutline" size="lg">
@@ -352,7 +362,7 @@ export default function Home() {
 
       <section className="brand-screen relative overflow-x-clip">
         <div className="section-container section-padding">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
+          <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
             <Reveal>
               <p className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#c8960a]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#f6c400]" aria-hidden="true" />
@@ -515,7 +525,7 @@ export default function Home() {
               <span className="h-px flex-1 bg-[#d4a017]" />
             </div>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
-              We combine inner clarity with practical execution — so wealth and wellbeing grow together.
+              Mindset mentorship and business mentorship — Holistic Living and Business Startup School, taught as two equal courses.
             </p>
           </Reveal>
 
@@ -568,19 +578,17 @@ export default function Home() {
                 <span className="h-px w-8 bg-[#e2b340]" aria-hidden="true" />
               </p>
               <h2 className="mt-5 max-w-xl font-extrabold tracking-tight text-[#121826]">
-                <span className="block text-[clamp(2.05rem,4vw,3.15rem)] leading-[1.08]">Five pillars from</span>
-                <span className="block text-[clamp(2.05rem,4vw,3.15rem)] leading-[1.08]">purpose to action</span>
+                <span className="block text-[clamp(2.05rem,4vw,3.15rem)] leading-[1.08]">Six pillars of</span>
+                <span className="block text-[clamp(2.05rem,4vw,3.15rem)] leading-[1.08]">life clarity</span>
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5c6573]">
-                A clear path: purpose, mindset, financial freedom, multiple income streams, and entrepreneurship.
+                Self-discovery, clarity, energy cleansing, unlimited success, business abundance, and a life in balance.
               </p>
               <div className="mt-7 grid gap-3 sm:grid-cols-2">
                 {whyUs.map((pillar) => (
                   <div
                     key={pillar.step}
-                    className={`framework-pillar flex items-center gap-3 rounded-2xl px-3.5 py-3 ${
-                      pillar.step === "05" ? "sm:col-span-2" : ""
-                    }`}
+                    className="framework-pillar flex items-center gap-3 rounded-2xl px-3.5 py-3"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff4d2] text-[#d4a017]">
                       <HeroIcon name={pillarIcons[pillar.step]} className="h-5 w-5" />
@@ -602,7 +610,7 @@ export default function Home() {
               <div className="framework-scene relative overflow-hidden rounded-[1.75rem] shadow-[0_18px_44px_rgba(16,25,46,0.14)]">
                 <img
                   src={siteImages.frameworkScene}
-                  alt="A target, rising chart, gold coins, and a lightbulb showing the path from purpose to action"
+                  alt="A target, rising chart, gold coins, and a lightbulb showing the six pillars of life clarity"
                   width={1536}
                   height={1024}
                   loading="lazy"
@@ -676,29 +684,27 @@ export default function Home() {
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-[#fff3cc] px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#c99612]">
               <HeroIcon name="crown" className="h-3.5 w-3.5" />
-              Under 10X Wealth Creators
+              Two main courses
             </p>
             <h2 className="mt-5 max-w-3xl font-extrabold tracking-tight text-[#121826]">
-              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.05]">Flagship Programs in Our</span>
-              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.05] text-[#f0a000]">Ecosystem</span>
+              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.05]">Mindset and Business,</span>
+              <span className="block text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.05] text-[#f0a000]">taught as equals</span>
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
-              Magical Mornings and Dhruva Foundation serve different stages of the same growth journey.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
+              10X Wealth Creators focuses on two courses. Holistic Living Mentorship is advanced NLP, psychology, and growth mindset. Business Startup School is business mentorship for engineers and working professionals.
             </p>
           </Reveal>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {featuredPrograms.map((program, i) => {
-              const style = programStyles[program.id];
+            {featuredThemes.map((course, i) => {
+              const style = courseStyles[course.slug];
               const gold = style.tone === "gold";
               return (
                 <Reveal
-                  key={program.id}
+                  key={course.slug}
                   delay={i * 80}
-                  as="a"
-                  href={program.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  as={Link}
+                  to={`/courses/${course.slug}`}
                   className={`flagship-card flagship-card--${style.tone} group block rounded-[1.5rem] p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7`}
                 >
                   <span
@@ -707,7 +713,7 @@ export default function Home() {
                     }`}
                   >
                     <HeroIcon name={style.icon} className="h-3.5 w-3.5" />
-                    {program.badge}
+                    {style.badge}
                   </span>
                   <div className="mt-4 flex items-start gap-4">
                     <span
@@ -719,11 +725,25 @@ export default function Home() {
                     </span>
                     <span className={`mt-1 hidden h-16 w-px shrink-0 sm:block ${gold ? "bg-[#f0e0b4]" : "bg-[#e4d6ff]"}`} aria-hidden="true" />
                     <div className="min-w-0">
-                      <h3 className="text-2xl font-bold text-[#121826]">{program.name}</h3>
+                      <h3 className="text-2xl font-bold text-[#121826]">{course.title}</h3>
                       <p className={`mt-1 text-sm font-bold ${gold ? "text-[#e2a30c]" : "text-[#7c4dff]"}`}>
-                        {program.tagline}
+                        {course.mentor}
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-[#5c6573]">{program.description}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5c6573]">{course.shortDescription}</p>
+                      {course.pillars?.length > 0 && (
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {course.pillars.map((pillar) => (
+                            <li
+                              key={pillar}
+                              className={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold ${
+                                gold ? "bg-[#fff1c9] text-[#8a6500]" : "bg-[#efe6ff] text-[#6d4dff]"
+                              }`}
+                            >
+                              {pillar}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                   <span
@@ -731,7 +751,7 @@ export default function Home() {
                       gold ? "bg-[#e8a317]" : "bg-[#7c4dff]"
                     }`}
                   >
-                    {program.cta}
+                    Explore this course
                     <HeroIcon name="arrow" className="h-4 w-4" />
                   </span>
                 </Reveal>
@@ -754,12 +774,12 @@ export default function Home() {
             </p>
             <h2 className="mt-5 font-extrabold tracking-tight text-[#121826]">
               <span className="relative inline-block text-[clamp(2rem,4.2vw,3.15rem)] leading-[1.08]">
-                Sampath Kumar &amp; Ram Prasad
+                Sampath Kumar &amp; Dr.Ram Prasad
                 <span className="absolute -bottom-1 left-1/2 h-[7px] w-24 -translate-x-1/2 rounded-full bg-[#f6c400]" />
               </span>
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#5c6573] sm:text-lg">
-              Psychology-backed mindset coaching meets engineers-focused business strategy.
+              Sampath Kumar leads the mindset course — advanced NLP techniques, psychology, and growth mindset. Dr.Ram Prasad leads the business course for engineers and working professionals.
             </p>
           </Reveal>
 
@@ -814,9 +834,9 @@ export default function Home() {
         <div className="section-container section-padding">
           <Reveal>
             <SectionHeader
-              eyebrow="Two themes"
-              title="Start with Holistic Living or Business Startup School"
-              description="These two themes hold the whole journey. Holistic Living is the inner work. Business Startup School is the practical first start."
+              eyebrow="The two courses"
+              title="Holistic Living Mentorship and Business Startup School"
+              description="Open either course. Mindset mentorship covers advanced NLP techniques, psychology, and growth mindset. Business mentorship covers idea, plan, grow, and connect."
               align="center"
               className="mb-10"
             />
@@ -903,9 +923,9 @@ export default function Home() {
       <section className="section-container section-padding">
         <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
-            eyebrow="Courses"
-            title="Start with focused learning"
-            description="Emotional clarity, abundance mindset, self-discovery, and AI tools for growth."
+            eyebrow="Inside the two courses"
+            title="Go deeper in mindset or business"
+            description="Sessions inside Holistic Living Mentorship and Business Startup School — emotional clarity, self-discovery, abundance, and practical growth tools."
           />
           <Button to="/courses" variant="secondary" className="w-full sm:w-auto">
             View all courses →

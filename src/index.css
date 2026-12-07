@@ -83,9 +83,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
-    overflow-x: hidden;
+    overflow-x: clip;
     overflow-y: auto;
+    width: 100%;
     max-width: 100%;
     background-color: var(--theme-bg);
     background-image: var(--theme-body-mesh);
@@ -98,7 +98,9 @@
   body {
     @apply font-sans text-text antialiased;
     background: transparent;
-    overflow: visible;
+    overflow-x: clip;
+    overflow-y: visible;
+    width: 100%;
     max-width: 100%;
     min-width: 0;
     letter-spacing: -0.01em;
@@ -106,6 +108,7 @@
   }
 
   #root {
+    width: 100%;
     max-width: 100%;
     overflow-x: clip;
   }
@@ -128,8 +131,15 @@
   }
 
   img,
-  video {
+  video,
+  canvas,
+  svg {
     max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
   }
 
   a,
@@ -160,6 +170,14 @@
 
   .section-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    min-width: 0;
+    max-width: min(80rem, 100%);
+  }
+
+  .section-container .grid,
+  .section-container .grid > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .site-shell {
@@ -171,7 +189,10 @@
 
   main {
     min-width: 0;
+    width: 100%;
     max-width: 100%;
+    overflow-x: clip;
+    contain: inline-size;
   }
 
   .section-padding {
@@ -405,6 +426,8 @@
   }
 
   .home-hero {
+    max-width: 100%;
+    overflow: clip;
     background-color: #071433;
     background-image:
       radial-gradient(920px 520px at 78% 40%, rgba(255, 198, 90, 0.2), transparent 62%),
@@ -420,19 +443,80 @@
   }
 
   .home-hero__curve--right {
-    right: -12%;
-    bottom: -5.5rem;
-    width: min(62vw, 720px);
-    height: 12rem;
+    right: 0;
+    bottom: 0;
+    width: min(46%, 520px);
+    max-width: 100%;
+    height: 7rem;
     border-radius: 50%;
   }
 
   .home-hero__curve--left {
-    left: -7rem;
-    bottom: -4rem;
-    width: 20rem;
-    height: 9rem;
+    left: 0;
+    bottom: 0;
+    width: min(22%, 220px);
+    max-width: 40%;
+    height: 5.5rem;
     border-radius: 50%;
+  }
+
+  .home-hero img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .home-hero .hero-wordmark {
+    font-size: clamp(2.6rem, 8.4vw, 4.6rem);
+    line-height: 0.95;
+  }
+
+  .home-hero .hero-wordmark__mark {
+    background: linear-gradient(180deg, #ffe56a 0%, #f6c400 42%, #e08a00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .home-hero .hero-line {
+    font-size: clamp(1.7rem, 7.4vw, 2.45rem);
+    line-height: 1.08;
+  }
+
+  .home-hero .hero-accent {
+    font-size: clamp(2.25rem, 10.5vw, 3.35rem);
+    line-height: 1;
+  }
+
+  @media (min-width: 64rem) {
+    .home-hero .hero-line {
+      font-size: 2.05rem;
+    }
+
+    .home-hero .hero-accent {
+      font-size: 2.85rem;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .home-hero .hero-line {
+      font-size: 2.35rem;
+    }
+
+    .home-hero .hero-accent {
+      font-size: 3.25rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .home-hero .hero-line {
+      font-size: 2.65rem;
+    }
+
+    .home-hero .hero-accent {
+      font-size: 3.75rem;
+    }
   }
 
   .home-highlights {
@@ -719,7 +803,61 @@
   }
 
   .site-nav {
+    width: 100%;
+    max-width: min(80rem, 100%);
     background: #ffffff;
+  }
+
+  .nav-links {
+    display: none;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    overflow: hidden;
+  }
+
+  .nav-rule,
+  .nav-join {
+    display: none !important;
+  }
+
+  .nav-burger {
+    display: inline-flex;
+  }
+
+  @media (min-width: 64rem) {
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-links a {
+      gap: 0.3rem;
+      padding: 0.4rem 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .nav-rule {
+      display: block !important;
+    }
+
+    .nav-join {
+      display: inline-flex !important;
+    }
+
+    .nav-burger,
+    .nav-drawer {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .nav-links a {
+      gap: 0.375rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8125rem;
+    }
   }
 
   .mobile-drawer {

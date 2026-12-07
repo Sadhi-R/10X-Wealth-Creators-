@@ -12,7 +12,7 @@ export default function ThemeCard({ theme }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/15" />
         <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/35 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
-          Flagship theme
+          Main course
         </span>
         <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
@@ -46,7 +46,7 @@ export default function ThemeCard({ theme }) {
           to={`/courses/${theme.slug}`}
           className="btn-primary btn-shine mt-8 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 sm:w-fit"
         >
-          Explore this theme
+          Explore this course
           <span
             className="transition-transform duration-200 group-hover:translate-x-1"
             aria-hidden="true"

@@ -116,7 +116,7 @@ export default function About() {
           <SectionHeader
             eyebrow="Mentors"
             title="Guided by experience"
-            description="Learn with mentors who blend mindset mastery and practical business strategy."
+            description="Sampath Kumar leads Holistic Living Mentorship. Dr.Ram Prasad leads Business Startup School. Mindset and business, taught as two courses."
             align="center"
             className="mb-12"
           />

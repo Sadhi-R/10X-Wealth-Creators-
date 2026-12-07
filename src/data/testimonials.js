@@ -8,8 +8,8 @@ export const testimonials = [
     role: "Community member",
     image: siteImages.testimonials.sadhi,
     quote:
-      "10X Wealth Creators transformed my mindset and helped me build multiple income streams. Thanks to Sampath Kumar and Ram Prasad's mentorship, I now run a successful online business.",
-    mentor: "Sampath Kumar & Ram Prasad",
+      "10X Wealth Creators transformed my mindset and helped me build multiple income streams. Thanks to Sampath Kumar and Dr.Ram Prasad's mentorship, I now run a successful online business.",
+    mentor: "Sampath Kumar & Dr.Ram Prasad",
   },
   {
     id: "rajitha",
@@ -19,7 +19,7 @@ export const testimonials = [
     image: siteImages.testimonials.rajitha,
     quote:
       "I was stuck in a paycheck-to-paycheck cycle, but this program changed everything. The strategies on financial freedom opened my eyes, and now I am building passive income sources.",
-    mentor: "Ram Prasad",
+    mentor: "Dr.Ram Prasad",
   },
   {
     id: "mindset-shift",
@@ -38,8 +38,8 @@ export const testimonials = [
     role: "Employee · Side business builder",
     image: siteImages.courses.person,
     quote:
-      "I always believed a 9-to-5 job was the only way to earn. Thanks to Ram Prasad sir, I discovered new income sources and built a side business without quitting my job. Now I have more financial stability and peace of mind.",
-    mentor: "Ram Prasad",
+      "I always believed a 9-to-5 job was the only way to earn. Thanks to Dr.Ram Prasad sir, I discovered new income sources and built a side business without quitting my job. Now I have more financial stability and peace of mind.",
+    mentor: "Dr.Ram Prasad",
   },
   {
     id: "stress-free-success",

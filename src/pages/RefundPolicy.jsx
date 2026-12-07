@@ -147,7 +147,7 @@ export default function RefundPolicy() {
             href={contact.phoneHref}
             className="font-semibold text-primary hover:text-primary-hover"
           >
-            {contact.phone}
+            Call us
           </a>
           .
         </p>

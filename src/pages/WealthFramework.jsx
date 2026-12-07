@@ -17,7 +17,7 @@ export default function WealthFramework() {
       <PageHero
         eyebrow="The 10X Wealth Framework"
         title="Inner clarity plus outer execution"
-        description="Most people chase tactics. We start with identity. Our five-pillar framework integrates mindset with practical wealth-building skills."
+        description="Six pillars of life clarity — self-discovery, clarity, energy cleansing, unlimited success, business abundance, and a life in balance — taught alongside mindset and business mentorship."
         image={siteImages.sectionFramework}
         imageAlt="Abstract visual of the 10X Wealth Framework pillars"
       >
@@ -34,9 +34,9 @@ export default function WealthFramework() {
       <section className="section-container section-padding">
         <Reveal>
           <SectionHeader
-            eyebrow="Five Pillars"
-            title="A complete path from purpose to action"
-            description="Each pillar builds on the last. Enter at any stage — lasting results come from integrating all five."
+            eyebrow="Six Pillars"
+            title="A life-clarity path you can practice"
+            description="Each pillar stands on its own and strengthens the others. Enter where you are — lasting clarity comes from working all six."
             align="center"
             className="mb-12"
           />

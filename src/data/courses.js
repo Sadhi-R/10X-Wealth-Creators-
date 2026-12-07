@@ -3,39 +3,39 @@ import { siteImages } from "./siteImages";
 export const courses = [
   {
     slug: "holistic-living",
-    title: "Holistic Living",
-    kicker: "Inner life",
+    title: "Holistic Living Mentorship",
+    kicker: "Mindset mentorship",
     featured: true,
     shortDescription:
-      "Holistic Living Mental Mastery — inner life, mindset, self-awareness, and inner peace, so outer success has a steady foundation.",
+      "Advanced NLP techniques, psychology, and growth mindset with Sampath Kumar — so outer success has a steady inner foundation.",
     image: siteImages.courses.holisticLiving,
     imagePosition: "object-center",
-    pillars: ["Inner life", "Mindset", "Self-awareness", "Inner peace"],
+    pillars: ["Advanced NLP", "Psychology", "Growth mindset", "Inner peace"],
     description:
-      "Holistic Living is the inner-life theme of 10X Wealth Creators. Led by Sampath Kumar, Holistic Living Mental Mastery helps you look at thoughts, emotions, and personal growth before you chase the next tactic. Outer success matters — and so does the inner well-being that makes that success sustainable.\n\nWorkshops and coaching sessions focus on inner life, mindset, self-awareness, and inner peace. You learn to notice patterns that quietly shape confidence, decisions, and follow-through, then practice a calmer way of responding. The work is educational and coaching-based, including NLP-informed personal growth. It is not therapy, medical care, or a promise of a particular outcome.\n\nStart here if you want clarity about who you are becoming before you build anything else.",
-    mentor: "Sampath Kumar — Growth Mindset Mentor",
+      "Holistic Living Mentorship is the mindset course of 10X Wealth Creators. Sampath Kumar — NLP, psychologist, and growth mindset mentor — teaches advanced NLP techniques for how mind, language, and patterns work together. The same course covers psychology-informed self-awareness, growth mindset, emotional mastery, and inner peace.\n\nYou practise noticing thought patterns, working with limiting beliefs, calming reactive stress, communicating with more clarity, and setting goals you can actually follow. Outer success still matters. This course is the inner work that makes that success steadier.\n\nThe work is educational coaching. It is not therapy, medical care, or a promise of a particular outcome.\n\nStart here if you want mindset mentorship before — or alongside — building a business.",
+    mentor: "Sampath Kumar — NLP, Psychologist & Growth Mindset Mentor",
     audience:
       "Anyone who wants inner clarity alongside outer progress — professionals, students, and entrepreneurs who feel capable on the outside and unsettled on the inside.",
     learnings: [
-      "Look at your inner life with honesty: thoughts, emotions, and the patterns that shape daily choices",
-      "See how mindset affects confidence, relationships, and the way you pursue work",
-      "Build self-awareness you can use before important conversations and decisions",
-      "Practice steps toward inner peace that support long-term personal growth",
+      "Advanced NLP techniques for noticing thought patterns, language, and the beliefs behind daily choices",
+      "Psychology-informed practices for emotions, stress, overthinking, and self-awareness",
+      "Growth mindset habits that support confidence, relationships, and follow-through at work",
+      "Clearer goals, communication, and a daily routine you can keep after the session",
     ],
   },
   {
     slug: "business-startup-school",
     title: "Business Startup School",
-    kicker: "First business",
+    kicker: "Business mentorship",
     featured: true,
     shortDescription:
-      "A practical school for engineers and working professionals — from a serious idea to a plan you can explain, then grow and connect.",
+      "Business mentorship with Dr.Ram Prasad, Engineers Business Mentor — from a serious idea to a plan you can explain, then grow and connect.",
     image: siteImages.courses.businessStartupSchool,
     imagePosition: "object-center",
     pillars: ["Idea", "Plan", "Grow", "Connect"],
     description:
-      "Business Startup School is the practical theme of 10X Wealth Creators. Dr. Ram Prasad, Engineers Business Mentor, guides engineers, job holders, and aspiring founders who are strong at their work and ready for a serious first start. The path is simple to remember: Idea, Plan, Grow, Connect.\n\nYou learn to recognise or refine a business idea, shape a working plan, understand early marketing and growth basics, and connect with a mentor and peers. The tone is a school, not a hype funnel. There are no income guarantees and no overnight promises. You leave with clearer next steps you can act on alongside a full-time career.\n\nStart here if you already have an idea — or know you want something of your own — and need structure more than inspiration.",
-    mentor: "Dr. Ram Prasad — Engineers Business Mentor",
+      "Business Startup School is the business-mentorship course of 10X Wealth Creators, taught alongside Holistic Living Mentorship. Dr.Ram Prasad, Engineers Business Mentor, guides engineers, job holders, and aspiring founders who are strong at their work and ready for a serious first start. The path is simple to remember: Idea, Plan, Grow, Connect.\n\nYou learn to recognise or refine a business idea, shape a working plan, understand early marketing and growth basics, and connect with a mentor and peers. The tone is a school, not a hype funnel. There are no income guarantees and no overnight promises. You leave with clearer next steps you can act on alongside a full-time career.\n\nStart here if you already have an idea — or know you want something of your own — and need business mentorship more than inspiration.",
+    mentor: "Dr.Ram Prasad — Engineers Business Mentor",
     audience:
       "Engineers and working professionals exploring a first business, job holders with a serious idea, and aspiring founders who want a guided plan.",
     learnings: [
@@ -54,7 +54,7 @@ export const courses = [
     image: siteImages.courses.emotionalCleansing,
     description:
       "The Emotional Cleansing Session is a guided coaching experience designed to help you identify, understand, and release emotional patterns that quietly limit your confidence, focus, and follow-through. Many people carry stress, self-doubt, or unresolved experiences into their work and relationships without realizing how much those patterns shape daily decisions.\n\nIn this session, you will move through structured reflection and practical exercises that help you pause reactive thinking and return to a calmer, more grounded state. The goal is not to ignore emotions, but to work with them wisely — so you can show up with greater clarity in your personal life, career, and business journey.\n\nThis program is educational and coaching-based. It does not provide therapy, medical advice, or guaranteed outcomes. Your progress depends on your openness, consistency, and personal effort.",
-    mentor: "Sampath Kumar — Growth Mindset Mentor",
+    mentor: "Sampath Kumar — NLP, Psychologist & Growth Mindset Mentor",
     learnings: [
       "Identify recurring emotional triggers that affect confidence, productivity, and decision-making",
       "Use simple reset practices to recover mental clarity after stress, conflict, or setbacks",
@@ -71,7 +71,7 @@ export const courses = [
     image: siteImages.courses.businessAbundance,
     description:
       "Business Abundance is a mindset-and-strategy program for entrepreneurs, professionals, and aspiring business builders who want to grow with intention rather than fear. Before tactics can work, your beliefs about money, value, opportunity, and self-worth must support consistent action.\n\nThis course helps you examine scarcity patterns — such as underpricing, hesitation, comparison, or fear of failure — and replace them with an abundance-oriented approach rooted in responsibility, learning, and steady effort. You will explore how your inner dialogue influences the way you plan, sell, lead, and persist when results take time.\n\nYou will also connect mindset work to practical business behavior: setting goals, prioritizing high-value actions, and building systems that support progress over the long term. This is coaching and education only — not financial or investment advice, and not a promise of income.",
-    mentor: "Ram Prasad — Business Mentor",
+    mentor: "Dr.Ram Prasad — Engineers Business Mentor",
     learnings: [
       "Understand how scarcity vs. abundance thinking influences pricing, offers, and opportunity evaluation",
       "Develop daily mindset practices that improve consistency, resilience, and decision quality",
@@ -88,7 +88,7 @@ export const courses = [
     image: siteImages.courses.selfDiscovery,
     description:
       "Self Discovery is a structured inner-journey program for anyone who feels pulled in different directions — or knows they want more, but is unsure what “more” should look like. Instead of rushing into the next opportunity, this course helps you slow down, reflect honestly, and understand who you are becoming.\n\nThrough guided exercises, you will explore your values, motivations, natural strengths, and recurring blind spots. You will examine what energizes you, what drains you, and what kind of work or business model aligns with your personality and long-term vision. The outcome is not a fixed life plan, but a clearer internal compass you can use when making career, business, and personal decisions.\n\nThis course blends reflection with practical planning. By the end, you will have stronger self-awareness and a written direction statement you can refine over time. Results vary based on your level of reflection, honesty, and follow-through.",
-    mentor: "Sampath Kumar — Growth Mindset Mentor",
+    mentor: "Sampath Kumar — NLP, Psychologist & Growth Mindset Mentor",
     learnings: [
       "Clarify your core values and use them as a filter for career and business choices",
       "Identify strengths, patterns, and growth areas through guided self-assessment",
@@ -105,7 +105,7 @@ export const courses = [
     image: siteImages.courses.aiTools,
     description:
       "AI Tools for Growth is a hands-on learning program for coaches, professionals, creators, and entrepreneurs who want to use modern AI responsibly and effectively. You do not need a technical background — the focus is on real-world application, not complex coding.\n\nYou will learn how to use AI tools for tasks such as planning, content creation, research, client communication, workflow organization, and skill development. The course emphasizes judgment and ethics: when to use AI, how to verify outputs, and how to keep your voice authentic while benefiting from speed and support.\n\nWhether you are building a side project, improving your professional output, or mentoring others, this program helps you develop a repeatable AI workflow that saves time and strengthens your capabilities. AI is a tool — not a guarantee of income. Your results depend on how consistently you learn, apply, and adapt as technology evolves.",
-    mentor: "Ram Prasad — Business Mentor",
+    mentor: "Dr.Ram Prasad — Engineers Business Mentor",
     learnings: [
       "Navigate essential AI tools for writing, planning, productivity, and idea development",
       "Apply AI to coaching, mentoring, or client-facing work while maintaining authenticity and quality",

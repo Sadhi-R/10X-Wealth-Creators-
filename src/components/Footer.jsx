@@ -57,8 +57,8 @@ export default function Footer() {
     <footer className="relative mt-4 overflow-hidden">
       <div className="relative border-t border-[#efe4cc] bg-[#fffaf2]">
         <div className="pointer-events-none absolute inset-0 opacity-50">
-          <div className="hero-orb left-[-4rem] top-10 h-44 w-44 bg-primary/25" />
-          <div className="hero-orb right-[-3rem] bottom-0 h-52 w-52 bg-[#1a5f8f]/25" />
+          <div className="hero-orb left-0 top-10 h-44 w-44 bg-primary/25" />
+          <div className="hero-orb right-0 bottom-0 h-52 w-52 bg-[#1a5f8f]/25" />
         </div>
 
         <div className="section-container relative py-16 sm:py-20">
@@ -72,9 +72,9 @@ export default function Footer() {
                 </p>
               </div>
               <p className="mt-5 max-w-md text-base leading-relaxed text-[#5c6573]">
-                A mentorship-led education movement for mindset, purpose, and practical
-                business growth. Join our community, explore our framework, and grow with
-                expert guidance.
+                Two courses: Holistic Living Mentorship — advanced NLP techniques,
+                psychology, and growth mindset — and Business Startup School with
+                Dr.Ram Prasad, Engineers Business Mentor.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#8a8172]">
                 Coaching &amp; education only — not financial, legal, or investment advice.
@@ -123,7 +123,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a href={contact.phoneHref} className="cursor-pointer transition-colors duration-200 hover:text-[#c99612]">
-                    {contact.phone}
+                    Call
                   </a>
                 </li>
                 <li>
