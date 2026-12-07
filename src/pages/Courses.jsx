@@ -1,10 +1,11 @@
 import CourseCard from "../components/CourseCard";
 import FinalInviteSection from "../components/FinalInviteSection";
+import ThemeCard from "../components/ThemeCard";
 import Button from "../components/ui/Button";
 import PageHero from "../components/ui/PageHero";
 import SectionHeader from "../components/ui/SectionHeader";
-import { courses } from "../data/courses";
-import { corePrograms, enrollPath, featuredPrograms, pageMeta } from "../data/siteContent";
+import { courses, featuredThemes } from "../data/courses";
+import { enrollPath, featuredPrograms, pageMeta } from "../data/siteContent";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Courses() {
@@ -13,9 +14,9 @@ export default function Courses() {
   return (
     <>
       <PageHero
-        eyebrow="Programs & Courses"
-        title="Learning built for real growth"
-        description="Explore mindset, clarity, business skills, and AI tools — then choose a membership path when you're ready."
+        eyebrow="Two flagship themes"
+        title="Holistic Living and Business Startup School"
+        description="Holistic Living is mental mastery for your inner life. Business Startup School is a practical path from idea to a plan you can explain. Open a theme, then go deeper."
       >
         <div className="mt-8 cta-group">
           <Button to="/wealth-framework" size="lg">
@@ -28,20 +29,9 @@ export default function Courses() {
       </PageHero>
 
       <section className="section-container section-padding">
-        <SectionHeader
-          eyebrow="Core Paths"
-          title="Four foundations of the 10XWC approach"
-          description="Inner work and practical application — designed for professionals building a better future."
-          className="mb-10"
-        />
-        <div className="grid gap-5 sm:grid-cols-2">
-          {corePrograms.map((program) => (
-            <article key={program.title} className="card card-hover p-7">
-              <h3 className="text-lg font-bold text-text">{program.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-text-muted">
-                {program.description}
-              </p>
-            </article>
+        <div className="grid gap-8 lg:grid-cols-2">
+          {featuredThemes.map((theme) => (
+            <ThemeCard key={theme.slug} theme={theme} />
           ))}
         </div>
       </section>
@@ -84,7 +74,7 @@ export default function Courses() {
           className="mb-10"
         />
         <div className="grid gap-6 sm:grid-cols-2">
-          {courses.map((course) => (
+          {courses.filter((course) => !course.featured).map((course) => (
             <CourseCard key={course.slug} course={course} />
           ))}
         </div>

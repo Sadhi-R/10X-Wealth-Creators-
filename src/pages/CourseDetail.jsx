@@ -2,13 +2,16 @@ import { Link, useParams } from "react-router-dom";
 import Button from "../components/ui/Button";
 import CheckIcon from "../components/ui/CheckIcon";
 import CourseImage from "../components/CourseImage";
-import { getCourseBySlug } from "../data/courses";
+import CourseCard from "../components/CourseCard";
+import { getCourseBySlug, getSessionsForTheme } from "../data/courses";
 import { enrollPath } from "../data/siteContent";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function CourseDetail() {
   const { slug } = useParams();
   const course = getCourseBySlug(slug);
+  const sessions = course?.featured ? getSessionsForTheme(course.slug) : [];
+  const parentTheme = course?.themeSlug ? getCourseBySlug(course.themeSlug) : null;
 
   usePageMeta({
     title: course?.title ?? "Course Not Found",
@@ -37,7 +40,7 @@ export default function CourseDetail() {
         </Link>
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="badge">Course Overview</p>
+            <p className="badge">{course.featured ? "Flagship theme" : "Session"}</p>
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-text sm:text-5xl lg:text-6xl">
               {course.title}
             </h1>
@@ -47,6 +50,29 @@ export default function CourseDetail() {
             <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-primary">
               {course.mentor}
             </p>
+            {course.pillars?.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {course.pillars.map((pillar) => (
+                  <li
+                    key={pillar}
+                    className="rounded-full border border-primary/25 bg-accent-soft/40 px-3 py-1 text-sm font-medium text-text"
+                  >
+                    {pillar}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {parentTheme && (
+              <p className="mt-6 text-base text-text-muted">
+                Part of{" "}
+                <Link
+                  to={`/courses/${parentTheme.slug}`}
+                  className="font-semibold text-primary hover:text-primary-hover"
+                >
+                  {parentTheme.title}
+                </Link>
+              </p>
+            )}
           </div>
           <CourseImage
             src={course.image}
@@ -60,7 +86,9 @@ export default function CourseDetail() {
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <section>
-              <h2 className="text-2xl font-bold text-text">About this program</h2>
+              <h2 className="text-2xl font-bold text-text">
+                {course.featured ? "About this theme" : "About this session"}
+              </h2>
               <div className="mt-5 space-y-5">
                 {course.description.split("\n\n").map((paragraph) => (
                   <p key={paragraph.slice(0, 48)} className="text-lg leading-relaxed text-text-muted">
@@ -86,6 +114,20 @@ export default function CourseDetail() {
                 ))}
               </ul>
             </section>
+
+            {sessions.length > 0 && (
+              <section className="mt-14">
+                <h2 className="text-2xl font-bold text-text">Sessions inside this theme</h2>
+                <p className="mt-3 text-base leading-relaxed text-text-muted">
+                  These sessions go deeper inside {course.title}. The theme is the path; the sessions are how you practice it.
+                </p>
+                <div className="mt-8 grid gap-8">
+                  {sessions.map((session) => (
+                    <CourseCard key={session.slug} course={session} />
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           <aside className="space-y-6">
@@ -105,9 +147,8 @@ export default function CourseDetail() {
             <div className="card p-6 sm:p-8">
               <h2 className="text-lg font-bold text-text">Who is this for?</h2>
               <p className="mt-3 text-base leading-relaxed text-text-muted">
-                Anyone ready to invest in personal growth and practical skill-building.
-                No prior business or coaching experience required — just openness to
-                learn and apply at your own pace.
+                {course.audience ??
+                  "Anyone ready to invest in personal growth and practical skill-building. No prior business or coaching experience required — just openness to learn and apply at your own pace."}
               </p>
             </div>
 
@@ -116,8 +157,9 @@ export default function CourseDetail() {
                 Included with membership
               </p>
               <p className="mt-3 text-base leading-relaxed text-text-muted">
-                This course is part of our Silver, Gold, and Diamond programs. Book a
-                discovery call to find the right fit, or compare plans when you are ready.
+                {course.featured
+                  ? "Both flagship themes are included with Silver, Gold, and Diamond membership. Book a discovery call to find the right fit, or compare plans when you are ready."
+                  : "This session sits inside its flagship theme and is included with Silver, Gold, and Diamond membership."}
               </p>
               <Button to={enrollPath} size="lg" className="mt-6 w-full">
                 Find Your Plan

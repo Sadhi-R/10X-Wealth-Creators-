@@ -4,8 +4,8 @@ import { contact } from "../data/siteContent";
 const actions = [
   {
     id: "whatsapp",
-    label: "WhatsApp",
-    href: contact.whatsappGroup,
+    label: contact.whatsappChatLabel,
+    href: contact.whatsappChat,
     external: true,
     color: "#25D366",
     icon: (

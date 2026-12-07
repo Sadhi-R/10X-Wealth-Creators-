@@ -18,6 +18,8 @@ export const siteImages = {
     meditation: withBase("/images/Meditation.png"),
   },
   courses: {
+    holisticLiving: withBase("/images/sampath-kumar.jpg"),
+    businessStartupSchool: withBase("/images/ram-prasad.jpg"),
     emotionalCleansing: withBase("/images/courses/Emotional Cleansing Session.png"),
     businessAbundance: withBase("/images/courses/Business Abundance.png"),
     selfDiscovery: withBase("/images/courses/Self Discovery.png"),

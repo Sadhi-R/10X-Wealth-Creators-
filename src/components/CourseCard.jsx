@@ -32,7 +32,7 @@ export default function CourseCard({
           className="h-full rounded-none border-0 shadow-none"
         />
         <span className="absolute left-5 top-5 rounded-full border border-primary/25 bg-surface/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur-md">
-          Course
+          {course.featured ? "Flagship theme" : "Session"}
         </span>
         {featured && (
           <h3 className="absolute bottom-5 left-5 right-5 rounded-2xl bg-surface/90 px-4 py-3 text-xl font-bold text-text backdrop-blur-md lg:hidden">

@@ -99,7 +99,7 @@ export const brand = {
     "Helping people find passion and purpose — then build sustainable income with clarity, skills, and community.",
   heroHeadline: "Build wealth with clarity, confidence, and community",
   heroSubheadline:
-    "10X Wealth Creators is a mentorship-led education brand for professionals who want purpose, modern skills, and clear guidance for real growth.",
+    "Two themes guide the whole journey. Holistic Living builds inner clarity. Business Startup School turns that clarity into a practical first start — with mentorship, honesty, and community.",
 };
 
 /** Featured sub-programs under the 10X Wealth Creators platform */
@@ -169,7 +169,7 @@ export const problemsWeSolve = [
 ];
 
 export const impactStats = [
-  { value: "20+", label: "Courses and learning experiences" },
+  { value: "2", label: "Flagship themes — inner life and a first business" },
   { value: "15+", label: "Years of combined mentor experience" },
   { value: "1,000+", label: "Community members guided on their journey" },
 ];
@@ -229,7 +229,7 @@ export const faqs = [
   {
     question: "Do I need business experience to join?",
     answer:
-      "No prior business or coaching experience is required. Our programs start with mindset and self-discovery, then build toward practical skills at your pace.",
+      "No prior business or coaching experience is required. Begin with Holistic Living if you want inner clarity first, or Business Startup School if you are ready to shape a practical plan. You can move between the two themes at your pace.",
   },
   {
     question: "What's the difference between Silver, Gold, and Diamond?",
@@ -262,7 +262,7 @@ export const pageMeta = {
   home: {
     title: "Mindset & Business Coaching for Financial Freedom",
     description:
-      "Learn mindset, business skills, and wealth creation strategies with expert mentors Sampath Kumar and Ram Prasad. Community-led education in Hyderabad and online.",
+      "Start with Holistic Living or Business Startup School. Mentorship from Sampath Kumar and Dr. Ram Prasad — inner clarity and a practical first business, in Hyderabad and online.",
   },
   about: {
     title: "About Us — Our Story & Mentors",
@@ -277,7 +277,7 @@ export const pageMeta = {
   courses: {
     title: "Programs & Courses",
     description:
-      "Explore courses on emotional clarity, abundance mindset, self-discovery, and AI tools for business growth — included in our membership programs.",
+      "Two flagship themes: Holistic Living for inner life and mental mastery, and Business Startup School for engineers and professionals ready to plan a first business.",
   },
   community: {
     title: "Join Our Community",
@@ -308,10 +308,12 @@ export const pageMeta = {
 
 export const contact = {
   email: "10xwealthcreators@gmail.com",
-  phone: "+91 79810 88978",
+  phone: "+91 80960 80360",
   phoneAlt: "+91 94414 15563",
-  phoneHref: "tel:+917981088978",
+  phoneHref: "tel:+918096080360",
   phoneAltHref: "tel:+919441415563",
+  whatsappChat: "https://wa.me/918096080360",
+  whatsappChatLabel: "Chat on WhatsApp",
   address: {
     line1: "ECIL",
     line2: "Hyderabad",
@@ -328,7 +330,7 @@ export const contact = {
 };
 
 export const stats = [
-  { value: "20+", label: "Courses and learning experiences" },
+  { value: "2", label: "Flagship themes — inner life and a first business" },
   { value: "15+", label: "Years of combined mentor experience" },
   { value: "1,000+", label: "Community members on their journey" },
 ];
@@ -391,24 +393,14 @@ export const whyUs = [
 
 export const corePrograms = [
   {
-    title: "Discover Your Passion & Purpose",
+    title: "Holistic Living",
     description:
-      "Learn how to identify what you truly love and monetize it. Build a passion-driven path that aligns with your strengths and long-term vision.",
+      "Inner life, mindset, self-awareness, and inner peace. Sampath Kumar's Holistic Living Mental Mastery is the foundation before tactics.",
   },
   {
-    title: "Growth Mindset & Success Strategies",
+    title: "Business Startup School",
     description:
-      "Shift your mindset to support exponential personal growth. Master confidence-building techniques and high-performance habits for consistent action.",
-  },
-  {
-    title: "Business Planning & Wealth Creation",
-    description:
-      "Get step-by-step guidance on starting and growing a business with proven marketing, planning, and automation strategies.",
-  },
-  {
-    title: "Multiple Income Streams",
-    description:
-      "Explore diverse income approaches including digital products, consulting, and passive income models — as educational frameworks, not promises.",
+      "Idea, Plan, Grow, Connect. Dr. Ram Prasad guides engineers and working professionals from a serious idea to a plan they can explain.",
   },
 ];
 

@@ -1,19 +1,19 @@
 import { Link } from "react-router-dom";
 import CourseCard from "../components/CourseCard";
 import FinalInviteSection from "../components/FinalInviteSection";
+import ThemeCard from "../components/ThemeCard";
 import Button from "../components/ui/Button";
 import CheckIcon from "../components/ui/CheckIcon";
 import Logo from "../components/Logo";
 import Reveal from "../components/ui/Reveal";
 import SectionHeader from "../components/ui/SectionHeader";
-import { courses } from "../data/courses";
+import { courses, featuredThemes } from "../data/courses";
 import { usePageMeta } from "../hooks/usePageMeta";
 import {
   aboutStory,
   brand,
   communityContent,
   contact,
-  corePrograms,
   featuredPrograms,
   founderStory,
   impactStats,
@@ -66,11 +66,11 @@ export default function Home() {
               <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-text-muted sm:text-base">
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  Mindset mentorship
+                  Holistic Living
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  Business skills
+                  Business Startup School
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
@@ -344,23 +344,17 @@ export default function Home() {
         <div className="section-container section-padding">
           <Reveal>
             <SectionHeader
-              eyebrow="Learning Paths"
-              title="Programs built for real life"
-              description="Passion discovery, mindset mastery, business planning, and multiple income strategies."
+              eyebrow="Two themes"
+              title="Start with Holistic Living or Business Startup School"
+              description="These two themes hold the whole journey. Holistic Living is the inner work. Business Startup School is the practical first start. Choose the one that fits where you are."
               align="center"
               className="mb-10"
             />
           </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {corePrograms.map((program, i) => (
-              <Reveal key={program.title} delay={i * 50} className="card card-hover card-rich p-7">
-                <h3 className="text-lg font-bold text-text">{program.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-text-muted">{program.description}</p>
-              </Reveal>
+          <div className="grid gap-8 lg:grid-cols-2">
+            {featuredThemes.map((theme) => (
+              <ThemeCard key={theme.slug} theme={theme} />
             ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Button to="/courses" size="lg">Explore All Programs</Button>
           </div>
         </div>
       </section>
@@ -442,7 +436,7 @@ export default function Home() {
           </Button>
         </Reveal>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {courses.slice(0, 4).map((course, i) => (
+          {courses.filter((course) => !course.featured).slice(0, 4).map((course, i) => (
             <Reveal key={course.slug} delay={i * 60}>
               <CourseCard course={course} />
             </Reveal>

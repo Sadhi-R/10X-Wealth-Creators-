@@ -2,7 +2,52 @@ import { siteImages } from "./siteImages";
 
 export const courses = [
   {
+    slug: "holistic-living",
+    title: "Holistic Living",
+    kicker: "Inner life",
+    featured: true,
+    shortDescription:
+      "Holistic Living Mental Mastery — inner life, mindset, self-awareness, and inner peace, so outer success has a steady foundation.",
+    image: siteImages.courses.holisticLiving,
+    imagePosition: "object-top",
+    pillars: ["Inner life", "Mindset", "Self-awareness", "Inner peace"],
+    description:
+      "Holistic Living is the inner-life theme of 10X Wealth Creators. Led by Sampath Kumar, Holistic Living Mental Mastery helps you look at thoughts, emotions, and personal growth before you chase the next tactic. Outer success matters — and so does the inner well-being that makes that success sustainable.\n\nWorkshops and coaching sessions focus on inner life, mindset, self-awareness, and inner peace. You learn to notice patterns that quietly shape confidence, decisions, and follow-through, then practice a calmer way of responding. The work is educational and coaching-based, including NLP-informed personal growth. It is not therapy, medical care, or a promise of a particular outcome.\n\nStart here if you want clarity about who you are becoming before you build anything else.",
+    mentor: "Sampath Kumar — Growth Mindset Mentor",
+    audience:
+      "Anyone who wants inner clarity alongside outer progress — professionals, students, and entrepreneurs who feel capable on the outside and unsettled on the inside.",
+    learnings: [
+      "Look at your inner life with honesty: thoughts, emotions, and the patterns that shape daily choices",
+      "See how mindset affects confidence, relationships, and the way you pursue work",
+      "Build self-awareness you can use before important conversations and decisions",
+      "Practice steps toward inner peace that support long-term personal growth",
+    ],
+  },
+  {
+    slug: "business-startup-school",
+    title: "Business Startup School",
+    kicker: "First business",
+    featured: true,
+    shortDescription:
+      "A practical school for engineers and working professionals — from a serious idea to a plan you can explain, then grow and connect.",
+    image: siteImages.courses.businessStartupSchool,
+    imagePosition: "object-top",
+    pillars: ["Idea", "Plan", "Grow", "Connect"],
+    description:
+      "Business Startup School is the practical theme of 10X Wealth Creators. Dr. Ram Prasad, Engineers Business Mentor, guides engineers, job holders, and aspiring founders who are strong at their work and ready for a serious first start. The path is simple to remember: Idea, Plan, Grow, Connect.\n\nYou learn to recognise or refine a business idea, shape a working plan, understand early marketing and growth basics, and connect with a mentor and peers. The tone is a school, not a hype funnel. There are no income guarantees and no overnight promises. You leave with clearer next steps you can act on alongside a full-time career.\n\nStart here if you already have an idea — or know you want something of your own — and need structure more than inspiration.",
+    mentor: "Dr. Ram Prasad — Engineers Business Mentor",
+    audience:
+      "Engineers and working professionals exploring a first business, job holders with a serious idea, and aspiring founders who want a guided plan.",
+    learnings: [
+      "Recognise or refine a business idea you can explain in plain language",
+      "Shape a simple working business plan instead of waiting for a perfect time",
+      "Understand early marketing and growth basics without quitting your job",
+      "Connect with a mentor and peers so the first steps are not taken alone",
+    ],
+  },
+  {
     slug: "emotional-cleansing-session",
+    themeSlug: "holistic-living",
     title: "Emotional Cleansing Session",
     shortDescription:
       "Release emotional blocks, reset your mindset, and create space for clearer decisions — the inner foundation for growth mindset and success strategies.",
@@ -19,6 +64,7 @@ export const courses = [
   },
   {
     slug: "business-abundance",
+    themeSlug: "business-startup-school",
     title: "Business Abundance",
     shortDescription:
       "Shift from scarcity to abundance thinking and build habits that support business planning, wealth creation, and sustainable growth.",
@@ -35,6 +81,7 @@ export const courses = [
   },
   {
     slug: "self-discovery",
+    themeSlug: "holistic-living",
     title: "Self Discovery",
     shortDescription:
       "Discover your passion and purpose — identify what you truly love, align your strengths, and build a direction you can monetize with intention.",
@@ -51,6 +98,7 @@ export const courses = [
   },
   {
     slug: "ai-tools-for-growth",
+    themeSlug: "business-startup-school",
     title: "AI Tools for Growth",
     shortDescription:
       "Learn practical AI tools for productivity, automation, and digital business — key skills for building multiple income streams in today's economy.",
@@ -67,6 +115,12 @@ export const courses = [
   },
 ];
 
+export const featuredThemes = courses.filter((course) => course.featured);
+
 export function getCourseBySlug(slug) {
   return courses.find((course) => course.slug === slug);
+}
+
+export function getSessionsForTheme(slug) {
+  return courses.filter((course) => course.themeSlug === slug);
 }

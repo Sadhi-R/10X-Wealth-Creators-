@@ -119,6 +119,16 @@ export default function Footer() {
                   {contact.phone}
                 </a>
               </li>
+              <li>
+                <a
+                  href={contact.whatsappChat}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cursor-pointer transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {contact.whatsappChatLabel}
+                </a>
+              </li>
             </ul>
             <div className="mt-6 flex items-center gap-3">
               {socialLinks.map((social) => (

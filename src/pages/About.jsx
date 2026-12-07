@@ -166,6 +166,20 @@ export default function About() {
                   {contact.phone}
                 </a>
                 {" · "}
+                <a href={contact.phoneAltHref} className="font-semibold text-primary hover:text-primary-hover">
+                  {contact.phoneAlt}
+                </a>
+                {" · "}
+                <a
+                  href={contact.whatsappChat}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary hover:text-primary-hover"
+                >
+                  {contact.whatsappChatLabel}
+                </a>
+              </p>
+              <p>
                 <a href={`mailto:${contact.email}`} className="font-semibold text-primary hover:text-primary-hover">
                   {contact.email}
                 </a>

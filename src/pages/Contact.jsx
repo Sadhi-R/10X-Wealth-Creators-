@@ -24,6 +24,14 @@ const contactChannels = [
     icon: "mobileApp",
   },
   {
+    label: contact.whatsappChatLabel,
+    href: contact.whatsappChat,
+    value: contact.phone,
+    description: "Message us directly on WhatsApp",
+    external: true,
+    icon: "whatsapp",
+  },
+  {
     label: "WhatsApp Group",
     href: contact.whatsappGroup,
     value: "Join our community",
@@ -32,10 +40,18 @@ const contactChannels = [
     icon: "whatsapp",
   },
   {
-    label: "Phone / WhatsApp",
+    label: "Phone",
     href: contact.phoneHref,
     value: contact.phone,
-    description: "Call or message us directly",
+    description: "Call us directly",
+    external: false,
+    icon: "phone",
+  },
+  {
+    label: "Alternate Phone",
+    href: contact.phoneAltHref,
+    value: contact.phoneAlt,
+    description: "Secondary contact number",
     external: false,
     icon: "phone",
   },
@@ -83,6 +99,9 @@ export default function Contact() {
         <div className="mt-8 cta-group">
           <Button href={contact.phoneHref} size="lg">
             Book a Free Call
+          </Button>
+          <Button href={contact.whatsappChat} variant="secondary" size="lg">
+            {contact.whatsappChatLabel}
           </Button>
           <Button href={contact.whatsappGroup} variant="secondary" size="lg">
             Join WhatsApp Community

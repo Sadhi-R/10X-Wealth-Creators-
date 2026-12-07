@@ -207,7 +207,8 @@ Connect the repo — build command `npm run build`, output directory `dist`.
 ## Contact
 
 - **Email:** 10xwealthcreators@gmail.com
-- **Phone / WhatsApp:** +91 79810 88978
+- **Phone:** +91 80960 80360
+- **Chat on WhatsApp:** [+91 80960 80360](https://wa.me/918096080360)
 - **WhatsApp Group:** [Join community](https://chat.whatsapp.com/Im4AqA2MjsgAK4very2D6L)
 - **Instagram:** [@10xwealthcreators](https://www.instagram.com/10xwealthcreators)
 - **YouTube:** [@10XWealthCreators](https://www.youtube.com/@10XWealthCreators)

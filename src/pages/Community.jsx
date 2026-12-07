@@ -59,9 +59,14 @@ export default function Community() {
                 title="Stay connected daily"
                 description="Updates, peer support, and motivation between live sessions."
               />
-              <Button href={contact.whatsappGroup} className="mt-6">
-                Join on WhatsApp →
-              </Button>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button href={contact.whatsappGroup}>
+                  Join on WhatsApp →
+                </Button>
+                <Button href={contact.whatsappChat} variant="secondary">
+                  {contact.whatsappChatLabel}
+                </Button>
+              </div>
             </div>
             <div className="card p-8">
               <SectionHeader
