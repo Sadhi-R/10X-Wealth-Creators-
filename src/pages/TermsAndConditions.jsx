@@ -5,16 +5,20 @@ import { contact } from "../data/siteContent";
 function LegalPage({ title, children }) {
   return (
     <>
-      <PageHero eyebrow="Legal" title={title} />
-      <div className="section-container section-padding">
-        <div className="card mb-10 border-primary/25 bg-accent-soft/40 p-6">
+      <PageHero
+        eyebrow="Legal"
+        title={title}
+        description="The terms that govern use of the 10X Wealth Creators website, app, and programs."
+      />
+      <div className="section-container section-padding !pt-4">
+        <div className="card card-rich mb-10 border-primary/25 bg-accent-soft/40 p-6 sm:p-8">
           <p className="text-sm font-semibold text-primary">DRAFT — Legal review required</p>
           <p className="mt-2 text-base text-text-muted">
             This page contains draft terms for 10X Wealth Creators. It should be reviewed and
             finalized by a qualified attorney before being treated as binding legal documentation.
           </p>
         </div>
-        <div className="max-w-3xl space-y-10 text-lg leading-relaxed text-text-muted">
+        <div className="card max-w-3xl space-y-10 p-7 text-lg leading-relaxed text-text-muted sm:p-10">
           {children}
         </div>
       </div>
@@ -25,7 +29,7 @@ function LegalPage({ title, children }) {
 function Section({ title, children }) {
   return (
     <section>
-      <h2 className="text-2xl font-bold text-text">{title}</h2>
+      <h2 className="font-display text-2xl font-bold text-text">{title}</h2>
       <div className="mt-4 space-y-4">{children}</div>
     </section>
   );

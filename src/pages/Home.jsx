@@ -4,7 +4,6 @@ import FinalInviteSection from "../components/FinalInviteSection";
 import ThemeCard from "../components/ThemeCard";
 import Button from "../components/ui/Button";
 import CheckIcon from "../components/ui/CheckIcon";
-import Logo from "../components/Logo";
 import Reveal from "../components/ui/Reveal";
 import SectionHeader from "../components/ui/SectionHeader";
 import { courses, featuredThemes } from "../data/courses";
@@ -22,7 +21,6 @@ import {
   problemsWeSolve,
   transformationSteps,
   visionMission,
-  visionStat,
   whyUs,
 } from "../data/siteContent";
 import { siteImages } from "../data/siteImages";
@@ -40,89 +38,51 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative min-h-[92svh] overflow-hidden">
+      {/* Brand-first full-bleed hero */}
+      <section className="relative min-h-[min(100svh,920px)] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={siteImages.heroBackground}
-            alt="Happy family living with freedom and peace"
-            className="h-full w-full object-cover object-[center_35%]"
+            alt="Mentorship circle at 10X Wealth Creators"
+            className="h-full w-full scale-105 object-cover object-[center_30%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/96 via-white/86 to-white/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/45" />
-          <div className="hero-orb left-[-4rem] top-24 h-44 w-44 bg-primary/20" />
-          <div className="hero-orb anim-float-delayed bottom-16 right-[-2rem] h-52 w-52 bg-[#ffe08a]/35" />
+          <div className="hero-glossy-overlay absolute inset-0" />
+          <div className="hero-glossy-overlay--soft absolute inset-0" />
+          <div className="hero-orb left-[-5rem] top-24 h-52 w-52 bg-primary/25" />
+          <div className="hero-orb anim-float-delayed bottom-10 right-[-3rem] h-60 w-60 bg-[#e6c35a]/20" />
         </div>
 
-        <div className="section-container relative flex min-h-[92svh] items-center pb-16 pt-28 sm:pb-20 sm:pt-32">
-          <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-            <Reveal className="min-w-0 max-w-2xl">
-              <p className="badge">{brand.name}</p>
-              <h1 className="font-display mt-5 text-[clamp(1.85rem,8vw,3.7rem)] font-bold tracking-tight text-text leading-[1.08]">
-                {brand.heroHeadline}
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">
-                {brand.heroSubheadline}
-              </p>
-              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-text-muted sm:text-base">
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  Holistic Living
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  Business Startup School
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  Growing community
-                </li>
-              </ul>
-              <div className="cta-group mt-9">
-                <Button to="/wealth-framework" size="lg">
-                  Explore the Framework
-                </Button>
-                <Button href={contact.whatsappGroup} variant="secondary" size="lg">
-                  Join the Community
-                </Button>
-              </div>
-            </Reveal>
-
-            <Reveal
-              delay={120}
-              className="glass-strong glossy-panel card-rich min-w-0 overflow-hidden rounded-3xl border-primary/15 shadow-[var(--shadow-card)]"
-            >
-              <div className="group overflow-hidden">
-                <img
-                  src={siteImages.heroFamily}
-                  alt="A happy family enjoying freedom together"
-                  className="img-zoom aspect-[4/3] w-full object-cover"
-                />
-              </div>
-              <div className="space-y-4 p-6">
-                <div className="flex items-center gap-3">
-                  <Logo size="md" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                      {brand.tagline}
-                    </p>
-                    <p className="text-sm text-text-muted">Hyderabad, India</p>
-                  </div>
-                </div>
-                <p className="text-base leading-relaxed text-text-muted">
-                  {brand.missionStatement}
-                </p>
-                <div>
-                  <p className="text-2xl font-bold gradient-text">{visionStat.value}</p>
-                  <p className="mt-1 text-xs text-text-muted">{visionStat.label}</p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+        <div className="section-container relative flex min-h-[min(100svh,920px)] items-end pb-16 pt-28 sm:items-center sm:pb-24 sm:pt-32">
+          <Reveal instant className="min-w-0 max-w-3xl text-white">
+            <p className="badge badge-on-dark mb-5">{brand.tagline}</p>
+            <p className="brand-mark font-display text-[clamp(2.4rem,9vw,5.25rem)] font-extrabold leading-[0.95] tracking-tight">
+              <span className="brand-mark__accent">10X</span> Wealth Creators
+            </p>
+            <h1 className="mt-6 max-w-2xl text-[clamp(1.2rem,3.4vw,1.85rem)] font-semibold leading-snug text-white/95">
+              {brand.heroHeadline}
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+              {brand.heroSubheadline}
+            </p>
+            <div className="cta-group mt-9">
+              <Button to="/wealth-framework" size="lg">
+                Explore the Framework
+              </Button>
+              <Button
+                href={contact.whatsappGroup}
+                variant="secondary"
+                size="lg"
+                className="border-white/30 bg-white/10 text-white backdrop-blur-md hover:border-white/50 hover:bg-white/18"
+              >
+                Join the Community
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="relative z-10 -mt-4 sm:-mt-8">
-        <Reveal className="section-container glass-strong glossy-panel grid gap-5 rounded-3xl p-6 sm:grid-cols-3 sm:gap-8 sm:p-9">
+      <section className="relative z-10 -mt-8 sm:-mt-12">
+        <Reveal className="section-container glass-strong glossy-panel grid gap-6 rounded-[1.75rem] p-6 sm:grid-cols-3 sm:gap-8 sm:p-9">
           {impactStats.map((stat, i) => (
             <div
               key={stat.label}
@@ -152,10 +112,10 @@ export default function Home() {
             </Button>
           </Reveal>
           <Reveal delay={100} className="space-y-5">
-            <div className="group overflow-hidden rounded-3xl border border-border/80 shadow-[var(--shadow-card)]">
+            <div className="group img-frame media-scrub">
               <img
                 src={siteImages.sectionMentorship}
-                alt="Mentorship at 10X Wealth Creators"
+                alt="Guided mentorship at 10X Wealth Creators"
                 className="img-zoom aspect-[4/3] w-full object-cover"
                 loading="lazy"
               />
@@ -223,26 +183,33 @@ export default function Home() {
 
       <section className="section-alt">
         <div className="section-container section-padding">
-          <Reveal>
-            <SectionHeader
-              eyebrow="10X Wealth Framework"
-              title="Five pillars from purpose to action"
-              description="A clear path: purpose, mindset, financial freedom, multiple income streams, and entrepreneurship."
-              align="center"
-              className="mb-12"
-            />
-          </Reveal>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {whyUs.map((pillar, i) => (
-              <Reveal key={pillar.title} delay={i * 50} className="card card-hover card-rich p-7">
-                <p className="text-sm font-bold text-primary">{pillar.step}</p>
-                <h3 className="mt-3 text-lg font-bold text-text">{pillar.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-text-muted sm:text-base">{pillar.description}</p>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Button to="/wealth-framework" size="lg">Explore Full Framework</Button>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+            <Reveal>
+              <SectionHeader
+                eyebrow="10X Wealth Framework"
+                title="Five pillars from purpose to action"
+                description="A clear path: purpose, mindset, financial freedom, multiple income streams, and entrepreneurship."
+              />
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {whyUs.slice(0, 4).map((pillar, i) => (
+                  <div key={pillar.title} className="card card-hover p-5" style={{ transitionDelay: `${i * 40}ms` }}>
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary">{pillar.step}</p>
+                    <h3 className="mt-2 text-base font-bold text-text">{pillar.title}</h3>
+                  </div>
+                ))}
+              </div>
+              <Button to="/wealth-framework" size="lg" className="mt-8">
+                Explore Full Framework
+              </Button>
+            </Reveal>
+            <Reveal delay={100} className="group img-frame media-scrub">
+              <img
+                src={siteImages.sectionFramework}
+                alt="Visual representation of the 10X Wealth Framework"
+                className="img-zoom aspect-[16/11] w-full object-cover"
+                loading="lazy"
+              />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -273,13 +240,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-alt">
-        <div className="section-container section-padding">
+      <section className="relative overflow-hidden section-ink">
+        <div className="pointer-events-none absolute inset-0 opacity-40">
+          <div className="hero-orb left-[-4rem] top-10 h-48 w-48 bg-primary/30" />
+          <div className="hero-orb anim-float-delayed right-[-3rem] bottom-8 h-56 w-56 bg-[#1a5f8f]/35" />
+        </div>
+        <div className="section-container section-padding relative">
           <Reveal>
             <SectionHeader
               eyebrow="Under 10X Wealth Creators"
               title="Flagship programs in our ecosystem"
               description="Magical Mornings and Dhruva Foundation serve different stages of the same growth journey."
+              onDark
             />
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -291,13 +263,15 @@ export default function Home() {
                 href={program.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card card-hover card-rich group flex flex-col p-7 sm:p-8"
+                className="group rounded-[1.75rem] border border-white/12 bg-white/5 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white/8 sm:p-8"
               >
-                <span className="badge w-fit">{program.badge}</span>
-                <h3 className="font-display mt-4 text-2xl font-bold text-text group-hover:text-primary">{program.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-primary">{program.tagline}</p>
-                <p className="mt-4 flex-1 text-base leading-relaxed text-text-muted">{program.description}</p>
-                <span className="mt-6 text-sm font-bold text-primary">{program.cta} →</span>
+                <span className="badge badge-on-dark w-fit">{program.badge}</span>
+                <h3 className="font-display mt-4 text-2xl font-bold text-white group-hover:text-[#e6c35a]">
+                  {program.name}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-[#e6c35a]">{program.tagline}</p>
+                <p className="mt-4 text-base leading-relaxed text-white/70">{program.description}</p>
+                <span className="mt-6 inline-block text-sm font-bold text-[#e6c35a]">{program.cta} →</span>
               </Reveal>
             ))}
           </div>
@@ -324,7 +298,7 @@ export default function Home() {
                   className="img-zoom h-full w-full object-cover object-top"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-0 p-5 text-white">
                   <h3 className="text-xl font-bold">{mentor.name}</h3>
                   <p className="text-sm text-white/90">{mentor.role}</p>
@@ -346,7 +320,7 @@ export default function Home() {
             <SectionHeader
               eyebrow="Two themes"
               title="Start with Holistic Living or Business Startup School"
-              description="These two themes hold the whole journey. Holistic Living is the inner work. Business Startup School is the practical first start. Choose the one that fits where you are."
+              description="These two themes hold the whole journey. Holistic Living is the inner work. Business Startup School is the practical first start."
               align="center"
               className="mb-10"
             />
@@ -399,14 +373,20 @@ export default function Home() {
       <section className="section-alt">
         <div className="section-container section-padding">
           <div className="grid items-center gap-10 lg:grid-cols-2">
-            <Reveal>
+            <Reveal className="group img-frame media-scrub order-2 lg:order-1">
+              <img
+                src={siteImages.sectionCommunity}
+                alt="10X Wealth Creators community gathering"
+                className="img-zoom aspect-[16/11] w-full object-cover"
+                loading="lazy"
+              />
+            </Reveal>
+            <Reveal delay={80} className="order-1 space-y-4 lg:order-2">
               <SectionHeader
                 eyebrow="Community"
                 title={communityContent.headline}
                 description={communityContent.description}
               />
-            </Reveal>
-            <Reveal delay={80} className="space-y-4">
               {communityContent.highlights.map((item) => (
                 <div key={item} className="card flex gap-4 p-5">
                   <span className="check-badge mt-0.5 shrink-0">
@@ -415,11 +395,11 @@ export default function Home() {
                   <span className="text-base text-text-muted">{item}</span>
                 </div>
               ))}
+              <div className="cta-group pt-2">
+                <Button href={contact.whatsappGroup} size="lg">Join WhatsApp Community</Button>
+                <Button to="/community" variant="secondary" size="lg">Learn About Community</Button>
+              </div>
             </Reveal>
-          </div>
-          <div className="cta-group mt-10 justify-center">
-            <Button href={contact.whatsappGroup} size="lg">Join WhatsApp Community</Button>
-            <Button to="/community" variant="secondary" size="lg">Learn About Community</Button>
           </div>
         </div>
       </section>

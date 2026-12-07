@@ -16,7 +16,7 @@ const navLinks = [
 
 function desktopLinkClass({ isActive }) {
   return [
-    "rounded-full px-3 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap",
+    "rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-250 whitespace-nowrap",
     isActive
       ? "bg-primary text-primary-fg shadow-[var(--shadow-glow)]"
       : "text-text-muted hover:bg-surface-elevated hover:text-text",
@@ -54,9 +54,9 @@ export default function Navbar() {
         }`}
       >
         <nav
-          className={`site-nav mx-auto flex max-w-7xl items-center justify-between gap-2 border border-border/70 bg-white/90 backdrop-blur-xl transition-all duration-300 ${
+          className={`site-nav mx-auto flex max-w-7xl items-center justify-between gap-2 border border-border/70 bg-white/92 backdrop-blur-xl transition-all duration-300 ${
             scrolled
-              ? "h-13 rounded-2xl px-3 shadow-[0_10px_40px_rgba(9,9,11,0.08)] sm:h-14 sm:px-4 lg:rounded-full"
+              ? "h-13 rounded-2xl px-3 shadow-[0_12px_40px_rgba(11,18,32,0.1)] sm:h-14 sm:px-4 lg:rounded-full"
               : "h-14 rounded-2xl px-3 shadow-[var(--shadow-nav),var(--shadow-card)] sm:h-16 sm:px-5 lg:rounded-full lg:px-6"
           }`}
           aria-label="Main navigation"
@@ -67,8 +67,8 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
           >
             <Logo size="md" />
-            <span className="min-w-0 truncate text-[0.92rem] font-bold tracking-tight text-text sm:text-base">
-              <span className="text-primary">10X</span> Wealth Creators
+            <span className="brand-mark min-w-0 truncate text-[0.95rem] font-bold tracking-tight text-text sm:text-base">
+              <span className="brand-mark__accent">10X</span> Wealth Creators
             </span>
           </Link>
 
@@ -123,14 +123,13 @@ export default function Navbar() {
         </nav>
       </div>
 
-      {/* Mobile drawer */}
       <div
         className={`xl:hidden ${menuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!menuOpen}
       >
         <button
           type="button"
-          className={`fixed inset-0 z-40 bg-[#09090b]/45 backdrop-blur-sm transition-opacity duration-300 ${
+          className={`fixed inset-0 z-40 bg-[#0b1220]/50 backdrop-blur-sm transition-opacity duration-300 ${
             menuOpen ? "opacity-100" : "opacity-0"
           }`}
           aria-label="Close menu overlay"
@@ -143,19 +142,19 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className={`mobile-drawer fixed inset-x-3 z-50 overflow-hidden rounded-3xl border border-border/70 bg-white shadow-[0_24px_64px_rgba(9,9,11,0.18)] transition-all duration-300 ease-out sm:inset-x-5 ${
+          className={`mobile-drawer fixed inset-x-3 z-50 overflow-hidden rounded-3xl border border-border/70 bg-white shadow-[0_28px_70px_rgba(11,18,32,0.22)] transition-all duration-300 ease-out sm:inset-x-5 ${
             menuOpen
               ? "top-[4.75rem] translate-y-0 opacity-100 sm:top-[5.25rem]"
               : "top-[4.75rem] -translate-y-3 opacity-0 sm:top-[5.25rem]"
           }`}
         >
           <div className="max-h-[min(34rem,calc(100dvh-6.5rem))] overflow-y-auto overscroll-contain p-3 sm:p-4">
-            <div className="mb-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#fff8e8] to-white px-4 py-3 ring-1 ring-primary/15">
+            <div className="mb-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#f8f1de] to-white px-4 py-3 ring-1 ring-primary/15">
               <div className="flex min-w-0 items-center gap-3">
                 <Logo size="sm" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-text">
-                    <span className="text-primary">10X</span> Wealth Creators
+                  <p className="brand-mark truncate text-sm font-bold text-text">
+                    <span className="brand-mark__accent">10X</span> Wealth Creators
                   </p>
                   <p className="truncate text-xs text-text-muted">Mindset · Skills · Wealth</p>
                 </div>

@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 const variants = {
   primary: "btn-primary",
   secondary:
-    "border border-border/80 bg-surface/80 text-text shadow-sm backdrop-blur-sm hover:border-primary/30 hover:bg-surface-elevated hover:shadow-md",
+    "border border-border/80 bg-surface/90 text-text shadow-sm backdrop-blur-sm transition-all duration-250 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-surface-elevated hover:shadow-[var(--shadow-card)]",
   ghost: "text-primary hover:bg-accent-soft/80",
 };
 
 const sizes = {
   sm: "min-h-11 px-5 py-2.5 text-sm rounded-full",
-  md: "px-7 py-3 text-sm rounded-full",
-  lg: "px-8 py-4 text-base rounded-full",
+  md: "min-h-11 px-7 py-3 text-sm rounded-full",
+  lg: "min-h-12 px-8 py-4 text-base rounded-full",
 };
 
 export default function Button({

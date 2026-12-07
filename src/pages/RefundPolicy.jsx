@@ -5,8 +5,8 @@ function LegalPage({ title, description, children }) {
   return (
     <>
       <PageHero eyebrow="Legal" title={title} description={description} />
-      <div className="section-container section-padding">
-        <div className="card mb-10 border-primary/25 bg-accent-soft/40 p-6">
+      <div className="section-container section-padding !pt-4">
+        <div className="card card-rich mb-10 border-primary/25 bg-accent-soft/40 p-6 sm:p-8">
           <p className="text-sm font-semibold text-primary">DRAFT — Legal review required</p>
           <p className="mt-2 text-base text-text-muted">
             This page contains draft policy text for 10X Wealth Creators. It should be
@@ -14,7 +14,7 @@ function LegalPage({ title, description, children }) {
             legal documentation.
           </p>
         </div>
-        <div className="max-w-3xl space-y-10 text-lg leading-relaxed text-text-muted">
+        <div className="card max-w-3xl space-y-10 p-7 text-lg leading-relaxed text-text-muted sm:p-10">
           {children}
         </div>
       </div>
@@ -25,7 +25,7 @@ function LegalPage({ title, description, children }) {
 function Section({ title, children }) {
   return (
     <section>
-      <h2 className="text-2xl font-bold text-text">{title}</h2>
+      <h2 className="font-display text-2xl font-bold text-text">{title}</h2>
       <div className="mt-4 space-y-4">{children}</div>
     </section>
   );

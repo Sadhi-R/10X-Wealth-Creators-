@@ -54,112 +54,119 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-8 bg-transparent backdrop-blur-sm">
-      <div className="section-container py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <Logo size="lg" />
-              <p className="text-xl font-bold tracking-tight text-text">
-                <span className="text-primary">10X</span> Wealth Creators
-              </p>
-            </div>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-text-muted">
-              A mentorship-led education movement for mindset, purpose, and practical
-              business growth. Join our community, explore our framework, and grow with
-              expert guidance.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-text-muted">
-              Coaching &amp; education only — not financial, legal, or investment advice.
-            </p>
-            <Link
-              to={enrollPath}
-              className="mt-4 inline-flex text-sm font-semibold text-primary transition-colors duration-200 hover:text-primary-hover"
-            >
-              Membership Plans &rarr;
-            </Link>
-            <a
-              href={mobileAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 block text-sm font-semibold text-primary transition-colors duration-200 hover:text-primary-hover"
-            >
-              Download Mobile App &rarr;
-            </a>
-          </div>
-
-          <div className="lg:col-span-3">
-            <p className="text-sm font-semibold uppercase tracking-wider text-text">Explore</p>
-            <nav aria-label="Footer navigation" className="mt-5">
-              <ul className="space-y-3">
-                {footerLinks.map((link) => (
-                  <li key={link.to}>
-                    <Link
-                      to={link.to}
-                      className="cursor-pointer text-base text-text-muted transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          <div className="lg:col-span-4">
-            <p className="text-sm font-semibold uppercase tracking-wider text-text">Connect</p>
-            <ul className="mt-5 space-y-3 text-base text-text-muted">
-              <li>
-                <a href={`mailto:${contact.email}`} className="contact-break cursor-pointer transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                  {contact.email}
-                </a>
-              </li>
-              <li>
-                <a href={contact.phoneHref} className="cursor-pointer transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                  {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.whatsappChat}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cursor-pointer transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  {contact.whatsappChatLabel}
-                </a>
-              </li>
-            </ul>
-            <div className="mt-6 flex items-center gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-surface-elevated/50 text-text-muted backdrop-blur-sm transition-all duration-200 hover:border-primary/40 hover:text-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-            <nav aria-label="Legal links" className="mt-8">
-              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-text-muted">
-                {legalLinks.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="hover:text-primary">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+    <footer className="relative mt-4 overflow-hidden">
+      <div className="section-ink relative">
+        <div className="pointer-events-none absolute inset-0 opacity-50">
+          <div className="hero-orb left-[-4rem] top-10 h-44 w-44 bg-primary/25" />
+          <div className="hero-orb right-[-3rem] bottom-0 h-52 w-52 bg-[#1a5f8f]/25" />
         </div>
 
-        <div className="mt-12 border-t border-border pt-8 text-sm text-text-muted">
-          <p>&copy; {year} 10X Wealth Creators. All rights reserved.</p>
+        <div className="section-container relative py-16 sm:py-20">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3">
+                <Logo size="lg" />
+                <p className="brand-mark text-xl font-bold tracking-tight text-white">
+                  <span className="brand-mark__accent">10X</span> Wealth Creators
+                </p>
+              </div>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
+                A mentorship-led education movement for mindset, purpose, and practical
+                business growth. Join our community, explore our framework, and grow with
+                expert guidance.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-white/55">
+                Coaching &amp; education only — not financial, legal, or investment advice.
+              </p>
+              <Link
+                to={enrollPath}
+                className="mt-5 inline-flex text-sm font-semibold text-[#e6c35a] transition-colors duration-200 hover:text-white"
+              >
+                Membership Plans &rarr;
+              </Link>
+              <a
+                href={mobileAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 block text-sm font-semibold text-[#e6c35a] transition-colors duration-200 hover:text-white"
+              >
+                Download Mobile App &rarr;
+              </a>
+            </div>
+
+            <div className="lg:col-span-3">
+              <p className="text-sm font-semibold uppercase tracking-wider text-white/90">Explore</p>
+              <nav aria-label="Footer navigation" className="mt-5">
+                <ul className="space-y-3">
+                  {footerLinks.map((link) => (
+                    <li key={link.to}>
+                      <Link
+                        to={link.to}
+                        className="cursor-pointer text-base text-white/65 transition-colors duration-200 hover:text-[#e6c35a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            <div className="lg:col-span-4">
+              <p className="text-sm font-semibold uppercase tracking-wider text-white/90">Connect</p>
+              <ul className="mt-5 space-y-3 text-base text-white/65">
+                <li>
+                  <a href={`mailto:${contact.email}`} className="contact-break cursor-pointer transition-colors duration-200 hover:text-[#e6c35a]">
+                    {contact.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={contact.phoneHref} className="cursor-pointer transition-colors duration-200 hover:text-[#e6c35a]">
+                    {contact.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contact.whatsappChat}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer transition-colors duration-200 hover:text-[#e6c35a]"
+                  >
+                    {contact.whatsappChatLabel}
+                  </a>
+                </li>
+              </ul>
+              <div className="mt-6 flex items-center gap-3">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70 backdrop-blur-sm transition-all duration-200 hover:border-[#e6c35a]/50 hover:text-[#e6c35a] hover:shadow-md"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+              <nav aria-label="Legal links" className="mt-8">
+                <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/50">
+                  {legalLinks.map((link) => (
+                    <li key={link.to}>
+                      <Link to={link.to} className="hover:text-[#e6c35a]">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-white/10 pt-8 text-sm text-white/45">
+            <p>&copy; {year} 10X Wealth Creators. All rights reserved.</p>
+          </div>
         </div>
       </div>
     </footer>

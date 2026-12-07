@@ -9,7 +9,7 @@ export const courses = [
     shortDescription:
       "Holistic Living Mental Mastery — inner life, mindset, self-awareness, and inner peace, so outer success has a steady foundation.",
     image: siteImages.courses.holisticLiving,
-    imagePosition: "object-top",
+    imagePosition: "object-center",
     pillars: ["Inner life", "Mindset", "Self-awareness", "Inner peace"],
     description:
       "Holistic Living is the inner-life theme of 10X Wealth Creators. Led by Sampath Kumar, Holistic Living Mental Mastery helps you look at thoughts, emotions, and personal growth before you chase the next tactic. Outer success matters — and so does the inner well-being that makes that success sustainable.\n\nWorkshops and coaching sessions focus on inner life, mindset, self-awareness, and inner peace. You learn to notice patterns that quietly shape confidence, decisions, and follow-through, then practice a calmer way of responding. The work is educational and coaching-based, including NLP-informed personal growth. It is not therapy, medical care, or a promise of a particular outcome.\n\nStart here if you want clarity about who you are becoming before you build anything else.",
@@ -31,7 +31,7 @@ export const courses = [
     shortDescription:
       "A practical school for engineers and working professionals — from a serious idea to a plan you can explain, then grow and connect.",
     image: siteImages.courses.businessStartupSchool,
-    imagePosition: "object-top",
+    imagePosition: "object-center",
     pillars: ["Idea", "Plan", "Grow", "Connect"],
     description:
       "Business Startup School is the practical theme of 10X Wealth Creators. Dr. Ram Prasad, Engineers Business Mentor, guides engineers, job holders, and aspiring founders who are strong at their work and ready for a serious first start. The path is simple to remember: Idea, Plan, Grow, Connect.\n\nYou learn to recognise or refine a business idea, shape a working plan, understand early marketing and growth basics, and connect with a mentor and peers. The tone is a school, not a hype funnel. There are no income guarantees and no overnight promises. You leave with clearer next steps you can act on alongside a full-time career.\n\nStart here if you already have an idea — or know you want something of your own — and need structure more than inspiration.",

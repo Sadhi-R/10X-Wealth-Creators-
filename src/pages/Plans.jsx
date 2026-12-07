@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageHero from "../components/ui/PageHero";
 import Button from "../components/ui/Button";
 import PlanCards from "../components/PlanCards";
+import Reveal from "../components/ui/Reveal";
 import SectionHeader from "../components/ui/SectionHeader";
 import {
   classplusPlatformUrl,
@@ -9,6 +10,7 @@ import {
   mobileAppUrl,
   pageMeta,
 } from "../data/siteContent";
+import { siteImages } from "../data/siteImages";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Plans() {
@@ -20,6 +22,8 @@ export default function Plans() {
         eyebrow="Membership"
         title="Become a member when you're ready"
         description="Silver, Gold, and Diamond are structured paths — not just price tiers. Start with mindset clarity, build your business, or go all-in with 1-on-1 mentorship. Book a call if you're unsure which fits."
+        image={siteImages.sectionFramework}
+        imageAlt="Structured path to membership and growth"
       >
         <div className="mt-8 cta-group">
           <Button href={contact.phoneHref} size="lg">
@@ -37,7 +41,7 @@ export default function Plans() {
 
       <section className="section-container section-padding pt-0">
         <div className="grid gap-8 lg:grid-cols-2">
-          <div className="card glossy-panel border-primary/20 p-8 sm:p-10">
+          <Reveal className="card glossy-panel card-rich border-primary/20 p-8 sm:p-10">
             <SectionHeader
               eyebrow="After Enrollment"
               title="Access programs on ClassPlus"
@@ -46,9 +50,9 @@ export default function Plans() {
             <Button href={classplusPlatformUrl} variant="secondary" className="mt-6">
               Go to ClassPlus Web &rarr;
             </Button>
-          </div>
+          </Reveal>
 
-          <div className="card glossy-panel border-primary/20 p-8 sm:p-10">
+          <Reveal delay={80} className="card glossy-panel card-rich border-primary/20 p-8 sm:p-10">
             <SectionHeader
               eyebrow="Mobile App"
               title="Learn on the go"
@@ -57,7 +61,7 @@ export default function Plans() {
             <Button href={mobileAppUrl} className="mt-6">
               Get the Android App &rarr;
             </Button>
-          </div>
+          </Reveal>
         </div>
 
         <p className="mt-10 max-w-3xl text-sm leading-relaxed text-text-muted">

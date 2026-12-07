@@ -8,12 +8,8 @@ export default function CourseImage({
   alt,
   className = "",
   framed = true,
-  padding = "default",
 }) {
   const [imgSrc, setImgSrc] = useState(src);
-
-  const paddingClass =
-    padding === "compact" ? "p-2 sm:p-3" : "p-4 sm:p-5";
 
   if (!framed) {
     return (
@@ -21,19 +17,19 @@ export default function CourseImage({
         src={imgSrc}
         alt={alt}
         onError={() => setImgSrc(fallbackImage)}
-        className={`h-full w-full object-contain ${paddingClass} ${className}`}
+        className={`h-full w-full object-cover ${className}`}
         loading="lazy"
       />
     );
   }
 
   return (
-    <div className={`course-image-frame ${className}`}>
+    <div className={`course-image-frame group ${className}`}>
       <img
         src={imgSrc}
         alt={alt}
         onError={() => setImgSrc(fallbackImage)}
-        className={`course-image ${paddingClass}`}
+        className="course-image img-zoom"
         loading="lazy"
       />
     </div>

@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import Button from "../components/ui/Button";
 import PageHero from "../components/ui/PageHero";
+import Reveal from "../components/ui/Reveal";
 import SectionHeader from "../components/ui/SectionHeader";
 import { contactChannelIcons } from "../components/ui/ContactIcons";
 import { enrollPath, contact, mobileAppUrl, pageMeta } from "../data/siteContent";
+import { siteImages } from "../data/siteImages";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const contactChannels = [
@@ -95,6 +97,8 @@ export default function Contact() {
         eyebrow="Get in Touch"
         title="Not sure where to start? Let's talk."
         description="Exploring the framework, joining community, or ready for membership — we'll help you find the right path."
+        image={siteImages.sectionMentorship}
+        imageAlt="One-on-one discovery conversation"
       >
         <div className="mt-8 cta-group">
           <Button href={contact.phoneHref} size="lg">
@@ -110,21 +114,23 @@ export default function Contact() {
       </PageHero>
 
       <section className="section-container section-padding">
-        <SectionHeader
-          eyebrow="Ways to Connect"
-          title="Choose what works for you"
-          description="Our team responds through the channels you're most comfortable with."
-          className="mb-10"
-        />
+        <Reveal>
+          <SectionHeader
+            eyebrow="Ways to Connect"
+            title="Choose what works for you"
+            description="Our team responds through the channels you're most comfortable with."
+            className="mb-10"
+          />
+        </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {contactChannels.map((channel) => {
+          {contactChannels.map((channel, i) => {
             const Icon = contactChannelIcons[channel.icon];
             const className =
-              "card card-hover flex flex-col p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+              "card card-hover card-rich flex h-full flex-col p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
             const content = (
               <>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-primary">
+                <span className="icon-box h-12 w-12">
                   <Icon />
                 </span>
                 <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-primary">
@@ -139,35 +145,31 @@ export default function Contact() {
 
             if (channel.external) {
               return (
-                <a
-                  key={channel.label}
-                  href={channel.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={className}
-                >
+                <Reveal key={channel.label} delay={i * 40} as="a" href={channel.href} target="_blank" rel="noopener noreferrer" className={className}>
                   {content}
-                </a>
+                </Reveal>
               );
             }
 
             if (channel.href.startsWith("/")) {
               return (
-                <Link key={channel.label} to={channel.href} className={className}>
-                  {content}
-                </Link>
+                <Reveal key={channel.label} delay={i * 40}>
+                  <Link to={channel.href} className={className}>
+                    {content}
+                  </Link>
+                </Reveal>
               );
             }
 
             return (
-              <a key={channel.label} href={channel.href} className={className}>
+              <Reveal key={channel.label} delay={i * 40} as="a" href={channel.href} className={className}>
                 {content}
-              </a>
+              </Reveal>
             );
           })}
         </div>
 
-        <form onSubmit={handleSubmit} className="card mt-12 p-8 sm:p-10" noValidate>
+        <Reveal as="form" onSubmit={handleSubmit} className="card card-rich mt-12 p-8 sm:p-10" noValidate>
           <SectionHeader
             eyebrow="Message"
             title="Send us a note"
@@ -203,7 +205,7 @@ export default function Contact() {
           <Button type="submit" size="lg" className="mt-7">
             Open Email to Send
           </Button>
-        </form>
+        </Reveal>
       </section>
     </>
   );

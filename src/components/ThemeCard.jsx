@@ -6,12 +6,12 @@ export default function ThemeCard({ theme }) {
       <div className="relative h-72 shrink-0 sm:h-80">
         <img
           src={theme.image}
-          alt={theme.mentor}
-          className={`h-full w-full object-cover ${theme.imagePosition ?? "object-center"}`}
+          alt={theme.title}
+          className={`img-zoom h-full w-full object-cover ${theme.imagePosition ?? "object-center"}`}
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20" />
-        <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/15" />
+        <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/35 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
           Flagship theme
         </span>
         <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
@@ -30,7 +30,7 @@ export default function ThemeCard({ theme }) {
             {theme.pillars.map((pillar) => (
               <li
                 key={pillar}
-                className="rounded-full border border-primary/25 bg-accent-soft/40 px-3 py-1 text-sm font-medium text-text"
+                className="rounded-full border border-primary/25 bg-accent-soft/50 px-3 py-1 text-sm font-medium text-text"
               >
                 {pillar}
               </li>
@@ -44,7 +44,7 @@ export default function ThemeCard({ theme }) {
 
         <Link
           to={`/courses/${theme.slug}`}
-          className="btn-primary mt-8 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 sm:w-fit"
+          className="btn-primary btn-shine mt-8 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 sm:w-fit"
         >
           Explore this theme
           <span

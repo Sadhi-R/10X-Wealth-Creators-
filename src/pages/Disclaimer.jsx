@@ -10,8 +10,8 @@ export default function Disclaimer() {
         title="Disclaimer"
         description="Please read this disclaimer carefully before using our website, mobile app, or enrolling in any program."
       />
-      <div className="section-container section-padding">
-        <div className="card mb-10 border-primary/25 bg-accent-soft/40 p-6">
+      <div className="section-container section-padding !pt-4">
+        <div className="card card-rich mb-10 border-primary/25 bg-accent-soft/40 p-6 sm:p-8">
           <p className="text-sm font-semibold text-primary">DRAFT — Legal review required</p>
           <p className="mt-2 text-base text-text-muted">
             This page contains draft disclaimer text for 10X Wealth Creators. It should be
@@ -20,9 +20,9 @@ export default function Disclaimer() {
           </p>
         </div>
 
-        <div className="max-w-3xl space-y-10 text-lg leading-relaxed text-text-muted">
+        <div className="card max-w-3xl space-y-10 p-7 text-lg leading-relaxed text-text-muted sm:p-10">
           <section>
-            <h2 className="text-2xl font-bold text-text">
+            <h2 className="font-display text-2xl font-bold text-text">
               Educational &amp; Coaching Content Only
             </h2>
             <p className="mt-4">

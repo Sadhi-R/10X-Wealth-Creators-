@@ -31,7 +31,9 @@ export default function CourseDetail() {
 
   return (
     <>
-      <section className="section-container section-padding">
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 hero-pattern opacity-70" />
+        <div className="section-container relative section-padding">
         <Link
           to="/courses"
           className="inline-flex text-sm font-semibold text-primary hover:text-primary-hover"
@@ -41,7 +43,7 @@ export default function CourseDetail() {
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <p className="badge">{course.featured ? "Flagship theme" : "Session"}</p>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-text sm:text-5xl lg:text-6xl">
+            <h1 className="font-display mt-6 text-[clamp(2rem,6vw,3.75rem)] font-bold tracking-tight text-text leading-[1.08]">
               {course.title}
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-text-muted sm:text-xl">
@@ -55,7 +57,7 @@ export default function CourseDetail() {
                 {course.pillars.map((pillar) => (
                   <li
                     key={pillar}
-                    className="rounded-full border border-primary/25 bg-accent-soft/40 px-3 py-1 text-sm font-medium text-text"
+                    className="rounded-full border border-primary/25 bg-accent-soft/50 px-3 py-1 text-sm font-medium text-text"
                   >
                     {pillar}
                   </li>
@@ -77,8 +79,9 @@ export default function CourseDetail() {
           <CourseImage
             src={course.image}
             alt={course.title}
-            className="aspect-[4/3] rounded-3xl"
+            className="aspect-[4/3] rounded-[1.75rem] shadow-[var(--shadow-card)]"
           />
+        </div>
         </div>
       </section>
 
@@ -131,12 +134,11 @@ export default function CourseDetail() {
           </div>
 
           <aside className="space-y-6">
-            <div className="card overflow-hidden p-4 sm:p-5">
+            <div className="card card-rich overflow-hidden p-4 sm:p-5">
               <CourseImage
                 src={course.image}
                 alt={course.title}
                 className="aspect-video rounded-2xl"
-                padding="compact"
               />
               <div className="px-1 pt-5 sm:px-2">
                 <h2 className="text-lg font-bold text-text">Mentor</h2>
@@ -144,7 +146,7 @@ export default function CourseDetail() {
               </div>
             </div>
 
-            <div className="card p-6 sm:p-8">
+            <div className="card card-rich p-6 sm:p-8">
               <h2 className="text-lg font-bold text-text">Who is this for?</h2>
               <p className="mt-3 text-base leading-relaxed text-text-muted">
                 {course.audience ??
@@ -152,7 +154,7 @@ export default function CourseDetail() {
               </p>
             </div>
 
-            <div className="card glossy-panel border-primary/20 p-6 sm:p-8">
+            <div className="card glossy-panel card-rich border-primary/20 p-6 sm:p-8">
               <p className="text-sm font-semibold uppercase tracking-wider text-primary">
                 Included with membership
               </p>
