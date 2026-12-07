@@ -313,7 +313,7 @@ export const contact = {
   phoneHref: "tel:+918096080360",
   phoneAltHref: "tel:+919441415563",
   whatsappChat: "https://wa.me/918096080360",
-  whatsappChatLabel: "Chat on WhatsApp",
+  whatsappChatLabel: "WhatsApp",
   address: {
     line1: "ECIL",
     line2: "Hyderabad",
