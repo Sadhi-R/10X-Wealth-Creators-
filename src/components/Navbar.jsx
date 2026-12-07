@@ -123,10 +123,8 @@ export default function Navbar() {
   }, [location.pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    document.documentElement.classList.toggle("nav-open", menuOpen);
+    return () => document.documentElement.classList.remove("nav-open");
   }, [menuOpen]);
 
   useEffect(() => {
@@ -163,7 +161,7 @@ export default function Navbar() {
 
             <span className="mx-3 hidden h-9 w-px shrink-0 bg-[#e7e2d6] xl:mx-4 xl:block" aria-hidden="true" />
 
-            <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
+            <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto xl:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {navLinks.map((link) => (
                 <NavLink key={link.to} to={link.to} end={link.end} className={desktopLinkClass}>
                   <NavIcon name={link.icon} />

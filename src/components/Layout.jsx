@@ -16,10 +16,10 @@ export default function Layout() {
       >
         Skip to main content
       </a>
-      <div className="relative z-10 flex min-h-screen flex-col">
+        <div className="site-shell relative z-10 flex min-h-screen min-w-0 flex-col">
         <ScrollToTop />
         <Navbar />
-        <main id="main-content" className="main-with-fab flex-1 pt-[4.85rem] sm:pt-24">
+        <main id="main-content" className="main-with-fab min-w-0 flex-1 pt-[5.5rem] sm:pt-[6.25rem]">
           <Outlet />
         </main>
         <Footer />

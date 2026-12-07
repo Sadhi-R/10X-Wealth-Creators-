@@ -277,24 +277,24 @@ export default function Home() {
 
   return (
     <>
-      <section className="home-hero relative -mt-[4.85rem] overflow-hidden sm:-mt-24">
+      <section className="home-hero relative -mt-[5.5rem] overflow-hidden sm:-mt-[6.25rem]">
         <div className="home-hero__curve home-hero__curve--left" aria-hidden="true" />
         <div className="home-hero__curve home-hero__curve--right" aria-hidden="true" />
 
-        <div className="section-container relative z-10 grid items-center gap-8 pb-28 pt-[6.75rem] sm:gap-10 sm:pb-32 sm:pt-32 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-end lg:gap-6 lg:pb-36 lg:pt-36">
+        <div className="section-container relative z-10 grid min-w-0 items-center gap-8 pb-28 pt-28 sm:gap-10 sm:pb-32 sm:pt-32 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-end lg:gap-6 lg:pb-36 lg:pt-36">
           <Reveal instant className="min-w-0 text-white">
             <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:px-4 sm:text-xs sm:tracking-[0.16em]">
               <HeroIcon name="rocket" className="h-4 w-4 shrink-0 text-[#f6c400]" />
               <span>{brand.heroEyebrow}</span>
             </p>
-            <h1 className="max-w-xl font-extrabold tracking-tight text-white">
-              <span className="block text-[clamp(1.75rem,4.3vw,3.65rem)] leading-[1.08]">
+            <h1 className="max-w-full font-extrabold tracking-tight text-white">
+              <span className="block text-[clamp(1.55rem,7vw,3.65rem)] leading-[1.08]">
                 {brand.heroHeadlineLead}
               </span>
-              <span className="mt-1 block text-[clamp(1.75rem,4.3vw,3.65rem)] leading-[1.08]">
+              <span className="mt-1 block text-[clamp(1.55rem,7vw,3.65rem)] leading-[1.08]">
                 {brand.heroHeadlineMid}
               </span>
-              <span className="relative mt-2 inline-block text-[clamp(2.75rem,6.5vw,5.35rem)] leading-none text-[#f6c400] [text-shadow:0_10px_28px_rgba(246,196,0,0.28)]">
+              <span className="relative mt-2 inline-block max-w-full text-[clamp(2.35rem,11vw,5.35rem)] leading-none text-[#f6c400] [text-shadow:0_10px_28px_rgba(246,196,0,0.28)]">
                 {brand.heroHeadlineAccent}
                 <span className="mt-2 block h-2 w-[74%] rounded-full bg-[#f6c400] shadow-[0_8px_18px_rgba(246,196,0,0.4)]" />
               </span>
@@ -318,7 +318,7 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <Reveal instant className="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <Reveal instant className="relative mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
             <img
               src={siteImages.heroGrowth}
               alt="Rising chart, gold coins, and books for business growth, money, skills, and mindset"
@@ -326,7 +326,7 @@ export default function Home() {
               height={887}
               fetchPriority="high"
               decoding="async"
-              className="relative z-10 h-auto w-full origin-bottom object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)] lg:scale-[1.06]"
+              className="relative z-10 h-auto w-full max-w-full object-contain"
             />
           </Reveal>
         </div>
@@ -350,7 +350,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="brand-screen relative">
+      <section className="brand-screen relative overflow-x-clip">
         <div className="section-container section-padding">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
             <Reveal>

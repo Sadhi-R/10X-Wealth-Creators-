@@ -83,25 +83,31 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
+    scrollbar-gutter: stable;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-width: 100%;
     background-color: var(--theme-bg);
     background-image: var(--theme-body-mesh);
-    background-attachment: scroll;
   }
 
-  @media (min-width: 768px) {
-    html {
-      background-attachment: fixed;
-    }
+  html.nav-open {
+    overflow: hidden;
   }
 
   body {
     @apply font-sans text-text antialiased;
     background: transparent;
-    overflow-x: clip;
+    overflow: visible;
+    max-width: 100%;
     min-width: 0;
     letter-spacing: -0.01em;
     line-height: 1.6;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   h1,
@@ -153,7 +159,19 @@
   }
 
   .section-container {
-    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .site-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  main {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .section-padding {
@@ -424,6 +442,15 @@
       0 2px 8px rgba(16, 25, 46, 0.04);
   }
 
+  .vision-screen,
+  .framework-screen,
+  .journey-screen,
+  .flagship-screen,
+  .mentor-screen,
+  .why-screen {
+    overflow: clip;
+  }
+
   .vision-screen {
     background:
       radial-gradient(520px 180px at 8% 0%, rgba(230, 196, 110, 0.16), transparent 70%),
@@ -574,6 +601,7 @@
   .problem-card--green .problem-card__icon { background: #e7f8ee; color: #169a45; }
 
   .brand-screen {
+    overflow: clip;
     background:
       radial-gradient(560px 220px at 0% 100%, rgba(246, 196, 0, 0.28), transparent 72%),
       radial-gradient(680px 260px at 100% 100%, rgba(246, 196, 0, 0.36), transparent 70%),
