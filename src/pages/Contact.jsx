@@ -97,8 +97,8 @@ export default function Contact() {
         eyebrow="Get in Touch"
         title="Not sure where to start? Let's talk."
         description="Exploring the framework, joining community, or ready for membership — we'll help you find the right path."
-        image={siteImages.sectionMentorship}
-        imageAlt="One-on-one discovery conversation"
+        image={siteImages.sectionContact}
+        imageAlt="Notebook with a path to a mountain, compass, laptop, and books for planning the next step"
       >
         <div className="mt-8 cta-group">
           <Button href={contact.phoneHref} size="lg">

@@ -15,6 +15,7 @@ export const siteImages = {
   sectionHolistic: withBase("/images/section-holistic-clarity.jpg"),
   sectionBusiness: withBase("/images/section-business-growth.jpg"),
   sectionCommunity: withBase("/images/connected-learning-ecosystem.png"),
+  sectionContact: withBase("/images/contact-guidance.png"),
   sectionFramework: withBase("/images/section-framework.jpg"),
   themeHolistic: withBase("/images/theme-holistic-living.jpg"),
   themeBusiness: withBase("/images/theme-business-startup.jpg"),

@@ -23,8 +23,8 @@ if (existsSync(rootAssets)) rmSync(rootAssets, { recursive: true, force: true })
 cpSync(join(dist, "assets"), rootAssets, { recursive: true });
 
 if (existsSync(join(dist, "images"))) {
-  if (existsSync("images")) rmSync("images", { recursive: true, force: true });
-  cpSync(join(dist, "images"), "images", { recursive: true });
+  mkdirSync("images", { recursive: true });
+  cpSync(join(dist, "images"), "images", { recursive: true, force: true });
 }
 
 cpSync(join(dist, "index.html"), "index.html");
