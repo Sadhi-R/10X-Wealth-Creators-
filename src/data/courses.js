@@ -9,7 +9,7 @@ export const courses = [
     shortDescription:
       "Advanced NLP techniques, psychology, and growth mindset with Sampath Kumar — so outer success has a steady inner foundation.",
     image: siteImages.courses.holisticLiving,
-    imagePosition: "object-center",
+    imagePosition: "object-left",
     pillars: ["Advanced NLP", "Psychology", "Growth mindset", "Inner peace"],
     description:
       "Holistic Living Mentorship is the mindset course of 10X Wealth Creators. Sampath Kumar — NLP, psychologist, and growth mindset mentor — teaches advanced NLP techniques for how mind, language, and patterns work together. The same course covers psychology-informed self-awareness, growth mindset, emotional mastery, and inner peace.\n\nYou practise noticing thought patterns, working with limiting beliefs, calming reactive stress, communicating with more clarity, and setting goals you can actually follow. Outer success still matters. This course is the inner work that makes that success steadier.\n\nThe work is educational coaching. It is not therapy, medical care, or a promise of a particular outcome.\n\nStart here if you want mindset mentorship before — or alongside — building a business.",

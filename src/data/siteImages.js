@@ -18,8 +18,8 @@ export const siteImages = {
   sectionContact: withBase("/images/contact-guidance.png"),
   aboutGrowth: withBase("/images/golden-path-to-growth.png"),
   sectionFramework: withBase("/images/section-framework.jpg"),
-  themeHolistic: withBase("/images/theme-holistic-living.jpg"),
-  themeBusiness: withBase("/images/theme-business-startup.jpg"),
+  themeHolistic: withBase("/images/mindful-serenity-golden-waves.png"),
+  themeBusiness: withBase("/images/business-startup-growth-workspace.png"),
   mentors: {
     sampath: withBase("/images/sampath-kumar.jpg"),
     ram: withBase("/images/ram-prasad.jpg"),
@@ -30,8 +30,8 @@ export const siteImages = {
     meditation: withBase("/images/Meditation.png"),
   },
   courses: {
-    holisticLiving: withBase("/images/theme-holistic-living.jpg"),
-    businessStartupSchool: withBase("/images/theme-business-startup.jpg"),
+    holisticLiving: withBase("/images/mindful-serenity-golden-waves.png"),
+    businessStartupSchool: withBase("/images/business-startup-growth-workspace.png"),
     emotionalCleansing: withBase("/images/courses/emotional-cleansing-premium.jpg"),
     businessAbundance: withBase("/images/courses/business-abundance-premium.jpg"),
     selfDiscovery: withBase("/images/courses/self-discovery-premium.jpg"),
