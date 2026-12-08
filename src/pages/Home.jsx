@@ -281,7 +281,7 @@ export default function Home() {
         <div className="home-hero__curve home-hero__curve--left" aria-hidden="true" />
         <div className="home-hero__curve home-hero__curve--right" aria-hidden="true" />
 
-        <div className="section-container relative z-10 grid min-w-0 items-center gap-8 pb-16 pt-28 sm:gap-8 sm:pb-20 sm:pt-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8 lg:pb-16 lg:pt-32">
+        <div className="section-container relative z-10 grid min-w-0 items-center gap-8 pb-28 pt-28 sm:gap-8 sm:pb-32 sm:pt-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-8 lg:pb-36 lg:pt-32">
           <Reveal instant className="min-w-0 text-white">
             <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:px-4 sm:text-xs sm:tracking-[0.16em]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#f6c400]" aria-hidden="true" />
@@ -342,7 +342,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative z-20 -mt-16 sm:-mt-20">
+      <section className="relative z-20 -mt-8 sm:-mt-10">
         <Reveal instant className="section-container">
           <div className="home-highlights grid gap-6 rounded-[1.85rem] px-5 py-6 sm:grid-cols-2 sm:gap-x-8 sm:px-8 sm:py-7 lg:grid-cols-4 lg:gap-6">
             {heroHighlights.map((item) => (
@@ -892,8 +892,8 @@ export default function Home() {
             <Reveal className="group img-frame media-scrub order-2 lg:order-1">
               <img
                 src={siteImages.sectionCommunity}
-                alt="10X Wealth Creators community gathering"
-                className="img-zoom aspect-[16/11] w-full object-cover"
+                alt="Laptop, WhatsApp learning, an open book, and a diamond connected as one learning community"
+                className="img-zoom aspect-[16/11] w-full bg-[#071433] object-contain"
                 loading="lazy"
               />
             </Reveal>

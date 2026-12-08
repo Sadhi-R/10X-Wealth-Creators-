@@ -18,7 +18,8 @@ export default function Testimonials() {
         title="Real journeys from our community"
         description="Hear from learners who worked on mindset, skills, and growth with 10X Wealth Creators. Individual results vary — these are personal experiences, not guaranteed outcomes."
         image={siteImages.sectionCommunity}
-        imageAlt="Community members of 10X Wealth Creators"
+        imageAlt="Laptop, WhatsApp learning, an open book, and a diamond connected as one learning community"
+        imageFit="contain"
       >
         <div className="mt-8 cta-group">
           <Button href={contact.whatsappGroup} size="lg">

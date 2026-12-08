@@ -7,6 +7,7 @@ export default function PageHero({
   children,
   image,
   imageAlt = "",
+  imageFit = "cover",
   brandTitle = false,
 }) {
   return (
@@ -48,7 +49,9 @@ export default function PageHero({
               <img
                 src={image}
                 alt={imageAlt}
-                className="aspect-[4/3] h-full w-full object-cover sm:aspect-[16/11]"
+                className={`aspect-[4/3] h-full w-full sm:aspect-[16/11] ${
+                  imageFit === "contain" ? "bg-[#071433] object-contain" : "object-cover"
+                }`}
               />
             </Reveal>
           )}

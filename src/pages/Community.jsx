@@ -23,7 +23,8 @@ export default function Community() {
         title={communityContent.headline}
         description={communityContent.description}
         image={siteImages.sectionCommunity}
-        imageAlt="10X Wealth Creators community gathering"
+        imageAlt="Laptop, WhatsApp learning, an open book, and a diamond connected as one learning community"
+        imageFit="contain"
       >
         <div className="mt-8 cta-group">
           <Button href={contact.whatsappGroup} size="lg">
