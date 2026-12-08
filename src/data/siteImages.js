@@ -32,10 +32,10 @@ export const siteImages = {
   courses: {
     holisticLiving: withBase("/images/mindful-serenity-golden-waves.png"),
     businessStartupSchool: withBase("/images/business-startup-growth-workspace.png"),
-    emotionalCleansing: withBase("/images/courses/emotional-cleansing-premium.jpg"),
-    businessAbundance: withBase("/images/courses/business-abundance-premium.jpg"),
-    selfDiscovery: withBase("/images/courses/self-discovery-premium.jpg"),
-    aiTools: withBase("/images/courses/ai-tools-premium.jpg"),
+    emotionalCleansing: withBase("/images/courses/golden-lotus-waterfall-serenity.png"),
+    businessAbundance: withBase("/images/courses/golden-growth-tree-of-success.png"),
+    selfDiscovery: withBase("/images/courses/pathways-to-self-discovery.png"),
+    aiTools: withBase("/images/courses/neon-ai-tools-for-growth.png"),
     person: withBase("/images/courses/person.png"),
   },
 };
