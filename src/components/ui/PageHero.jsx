@@ -8,6 +8,7 @@ export default function PageHero({
   image,
   imageAlt = "",
   imageFit = "cover",
+  imageBg = "bg-[#071433]",
   brandTitle = false,
 }) {
   return (
@@ -50,7 +51,7 @@ export default function PageHero({
                 src={image}
                 alt={imageAlt}
                 className={`aspect-[4/3] h-full w-full sm:aspect-[16/11] ${
-                  imageFit === "contain" ? "bg-[#071433] object-contain" : "object-cover"
+                  imageFit === "contain" ? `${imageBg} object-contain` : "object-cover"
                 }`}
               />
             </Reveal>

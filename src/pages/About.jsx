@@ -30,8 +30,10 @@ export default function About() {
         eyebrow="About 10X Wealth Creators"
         title={aboutStory.headline}
         description={aboutStory.subheadline}
-        image={siteImages.sectionMentorship}
-        imageAlt="Mentorship and guidance at 10X Wealth Creators"
+        image={siteImages.aboutGrowth}
+        imageAlt="A golden path from a compass, lotus, and open book toward growth, a rocket, and a target"
+        imageFit="contain"
+        imageBg="bg-[#f4efe4]"
         brandTitle
       >
         <div className="mt-8 cta-group">
